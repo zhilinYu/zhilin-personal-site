@@ -104,9 +104,14 @@ test('retries minute data while closed and never plots a previous day', async ()
   let hangQuotes = false;
   let hangMinutes = false;
   const signals = [];
+  let observeResearch;
   const fire = timer => { timer.cancelled = true; return timer.callback(); };
   vm.runInNewContext(source, {
     document, Date: FixedDate, AbortController,
+    IntersectionObserver: class {
+      constructor(callback) { observeResearch = isIntersecting => callback([{isIntersecting}]); }
+      observe() {}
+    },
     fetch: async (url, options) => {
       const minute = url.includes('minute/query');
       if (minute ? hangMinutes : hangQuotes) {
@@ -120,7 +125,16 @@ test('retries minute data while closed and never plots a previous day', async ()
     setTimeout: (callback, delay) => { const timer = {callback, delay, cancelled: false}; timers.push(timer); return timer; },
     clearTimeout: timer => { if (timer) timer.cancelled = true; },
   });
+  assert.equal(timers.length, 0, 'no request timers until approaching the research section');
+  observeResearch(true);
+  observeResearch(false);
+  observeResearch(true);
+  assert.equal(timers.filter(timer=>timer.delay===10000).length,2,'rapid re-entry shares both pending requests');
   await new Promise(resolve => setImmediate(resolve));
+  observeResearch(false);
+  assert.ok(timers.every(timer=>timer.cancelled), 'offscreen polling stops');
+  observeResearch(true);
+  assert.equal(timers.filter(timer=>timer.delay===10000).length,2,'re-entry waits for the next scheduled update');
   const row = card.querySelector('[data-market-list]').children[0];
   assert.equal(row.querySelector('.market-spark').querySelector('.market-spark-line').attrs.points, undefined);
   assert.ok(timers.some(timer => timer.delay === 60000 && timer.callback.name === 'refreshMinutes'));

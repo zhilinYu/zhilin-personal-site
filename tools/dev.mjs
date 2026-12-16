@@ -1,28 +1,11 @@
-import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {ROOT,buildSite} from './build.mjs';
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.yml':'application/yaml; charset=utf-8','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.zip':'application/zip','.wasm':'application/wasm','.txt':'text/plain; charset=utf-8'};
-export function createPreview(root=ROOT,status=()=>({ok:true})) {
- return http.createServer((req,res)=>{
-  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cache-Control','no-store');
-  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}
-  let name;try{name=decodeURIComponent(new URL(req.url,'http://localhost').pathname);}catch{res.writeHead(404);res.end();return;}
-  if(name==='/__build/status'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(status()));return;}
-  if(name==='/')name='/index.html';if(name==='/admin/')name='/admin/index.html';if(name==='/resume/')name='/resume/index.html';
-  if(!(/^\/(?:index\.html|(?:assets|admin|resume)\/[^\0\\]+)$/.test(name))||name.split('/').some(x=>x==='..'||x==='.')||name.split('/').some(x=>x.startsWith('.'))){res.writeHead(404);res.end();return;}
-  const target=path.join(root,name);
-  try{
-   if(!fs.realpathSync(target).startsWith(fs.realpathSync(root)+path.sep)||!fs.statSync(target).isFile())throw Error('path');
-   res.setHeader('Content-Type',mime[path.extname(target)]||'application/octet-stream');
-   if(target.endsWith('.zip'))res.setHeader('Content-Disposition','attachment');
-   if(req.method==='HEAD'){res.end();return;}
-   const stream=fs.createReadStream(target);stream.on('error',()=>res.destroy());stream.pipe(res);
-  }catch{res.writeHead(404);res.end();}
- });
-}
+import {createPreview} from './preview.mjs';
+export {createPreview};
+
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
  const port=Number(process.env.ZHI_SITE_PORT||8766),proxyPort=8081;
  let state={ok:true,error:''},timer;

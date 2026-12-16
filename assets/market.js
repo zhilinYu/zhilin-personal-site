@@ -93,6 +93,7 @@
 
   if (typeof module === 'object' && module.exports) module.exports = {parseQuotes, parseMinutes, parseBeijingTimestamp, beijingDate, isMarketOpen, quoteState, sparklinePoints, formatPrice, formatPercent};
   if (typeof document === 'undefined') return;
+  globalThis.LingjiQuotes = {parseQuotes,formatPrice,formatPercent,endpoint:QUOTE_ENDPOINT};
 
   const card = document.querySelector('[data-market-card]');
   const ticker = document.querySelector('[data-market-ticker]');
@@ -239,6 +240,12 @@
     statusLabel.textContent = {live: '行情更新中', closed: '非交易时段', delayed: '数据延迟', partial: '部分不可用', error: '暂不可用'}[state];
   }
 
+  // Only poll while this desktop window is in front and its quote tab is visible.
+  const research = document.getElementById('research');
+  let nearby = !research || typeof IntersectionObserver !== 'function';
+  let polling = false;
+  let fetchingQuotes = false, fetchingMinutes = false;
+  let nextQuotes = 0, nextMinutes = 0;
   let quoteTimer = 0;
   let minuteTimer = 0;
   let failures = 0;
@@ -266,6 +273,8 @@
   }
 
   async function refreshQuotes() {
+    if (fetchingQuotes) return;
+    fetchingQuotes = true;
     clearTimeout(quoteTimer);
     const open = isMarketOpen();
     try {
@@ -279,10 +288,15 @@
       render({});
       setStatus('error');
     }
-    if (!document.hidden) quoteTimer = setTimeout(refreshQuotes, open ? OPEN_INTERVAL * Math.min(failures + 1, 6) : CLOSED_INTERVAL);
+    fetchingQuotes = false;
+    const interval = open ? OPEN_INTERVAL * Math.min(failures + 1, 6) : CLOSED_INTERVAL;
+    nextQuotes = Date.now() + interval;
+    if (polling) quoteTimer = setTimeout(refreshQuotes, interval);
   }
 
   async function refreshMinutes() {
+    if (fetchingMinutes) return;
+    fetchingMinutes = true;
     clearTimeout(minuteTimer);
     await Promise.all([...rows.keys()].map(async code => {
       try {
@@ -292,18 +306,34 @@
       } catch { series.delete(code); }
       drawSpark(code);
     }));
-    if (!document.hidden) minuteTimer = setTimeout(refreshMinutes, MINUTE_INTERVAL);
+    fetchingMinutes = false;
+    nextMinutes = Date.now() + MINUTE_INTERVAL;
+    if (polling) minuteTimer = setTimeout(refreshMinutes, MINUTE_INTERVAL);
   }
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
+  function updatePolling() {
+    const active = nearby && !document.hidden && !research?.hidden && (!research?.classList?.contains('window') || research.classList.contains('active')) && !card?.closest?.('[hidden]');
+    if (active === polling) return;
+    polling = active;
+    if (active) {
+      const now = Date.now();
+      if (now >= nextQuotes) refreshQuotes();
+      else quoteTimer = setTimeout(refreshQuotes, nextQuotes - now);
+      if (!rows.size) return;
+      if (now >= nextMinutes) refreshMinutes();
+      else minuteTimer = setTimeout(refreshMinutes, nextMinutes - now);
+    } else {
       clearTimeout(quoteTimer);
       clearTimeout(minuteTimer);
-    } else {
-      refreshQuotes();
-      if (rows.size) refreshMinutes();
     }
-  });
-  refreshQuotes();
-  if (rows.size) refreshMinutes();
+  }
+  if (!nearby) {
+    new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      updatePolling();
+    }, {rootMargin: '250px 0px'}).observe(research);
+  }
+  document.addEventListener('visibilitychange', updatePolling);
+  document.addEventListener('desktopchange', updatePolling);
+  updatePolling();
 })();

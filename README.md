@@ -1,6 +1,27 @@
-# 志林个人网站
+# 灵机派 OS
 
-四主题个人主页展示提示词、Skills、小游戏、服务和简短个人介绍。文章、项目、Mac 工具的源码/内容继续保留在仓库，但不进入首页或前台搜索数据。隐藏区块的原完整模板保存在 `templates/archive/homepage-full.html`，不导出为公开网页。换肤、提示词详情和历史购买找回仍可用。微信 Native 支付沿用既有服务、商户协议和服务端价格。
+「一些灵感，在这里变成作品。」首页是成都晚霞下的像素桌面。双击 `打开灵机派.command` 在 Mac 上启动本机预览，或者使用 Node.js 22 运行 `node tools/preview.mjs` 后访问 <http://127.0.0.1:8795/>。可以直接用浏览器打开 `index.html` 查看主要内容。像素跳跃和 3D 游戏画廊需要本地 HTTP 服务。行情和外部链接需要联网，静态预览不会发起付款。
+
+| 桌面入口 | 内容 |
+| --- | --- |
+| `#cinema` | 灵机影院，五部 GPT-6.3 Astra 在线短片与三部本地星空短片，支持选片、进度跳转与全屏 |
+| `#lab` | 灵机实验室，茶杯与探头、镜头连续性和像素画室 |
+| `#wallpaper` | 内置像素壁纸、本机图片和窗口配色 |
+| `#projects` | 精选项目与创作示例 |
+| `#library` | 非股票类提示词与 Skills，支持主题、类型和关键词筛选 |
+| `#articles` | 创作手记 |
+| `#research` | 股票研究，炒股提示词、观澜历史试算、行情查询、自选股、研究手记、本地研究卡、时间穿越实验和购买记录 |
+| `#play` | 五款 GPT-6.3 Astra 游戏、四款 AI 游戏画廊内置游戏、星空邮差、经典小游戏和完整游戏画廊 |
+| `#music` | 灵机随身听，A 面有 6 首本地合成曲，B 面有 12 首怀旧歌曲，点歌后才加载 Apple Music 官方试听 |
+| `#spark` | 随机发现已发布的作品、手记和创作练习 |
+
+右键点击桌面空白处可以换壁纸或整理图标。拖动窗口右下角调整大小，拖动标题栏至左右边缘可分屏，拖到顶端最大化。右键点击任务栏按钮或标题栏可以管理窗口。手机上点顶部的小风景图标即可换壁纸。点时钟可查看日历。
+
+壁纸、图标位置和自选股保存在当前浏览器，本地图片仅存于 IndexedDB。照片可在个性化窗口移除。左上角菜单还有服务与合作、桌面指南与配色。任务栏可最小化或恢复应用，右上角四格按钮可收起或恢复全部窗口。研究卡只写入当前浏览器的本地存储，切换预览地址或浏览器前可导出 TXT。
+
+关于窗口、服务与合作和开始菜单均提供「加我微信」。联系二维码使用单独的静态图片，不参与结算。随身听在用户主动选择后播放，最小化继续播，关闭、切换磁带或播放电影时停止。
+
+像素桌面的独立素材在 `assets/desktop/`。四套备选设计仍在 `lingjipai-four/`，不参与正式首页构建。桌面壁纸、虚构头像和作品封面均为生成插画。
 
 ## 开发与验证
 
@@ -14,7 +35,7 @@ python3 -m unittest discover -s payment/tests -v
 npm run build
 ```
 
-`npm run dev` 启动本地网站与内容编辑服务：网站 `http://127.0.0.1:8766/`，后台 `/admin/`，编辑代理仅监听本机 8081。如果 Mac 临时目录的符号链接影响备份测试，可创建仓库内临时目录并运行 `TMPDIR="$PWD/.local-tests" python3 -m unittest discover -s payment/tests -v`。
+`npm run dev` 启动本地网站与内容编辑服务：网站 `http://127.0.0.1:8766/`，后台 `/admin/`，编辑代理仅监听本机 8081。如果 Mac 临时目录是符号链接或含中文，可在本机用 `TMPDIR=/private/tmp python3 -m unittest discover -s payment/tests -v` 运行备份测试。
 
 ## 本地支付模拟
 
@@ -28,9 +49,10 @@ npm run preview:payment
 
 ## 源码和发布
 
-- `content/`：后台编辑的公开 JSON，收费条目仅含介绍；`templates/`：页面与固定栏目。首页按提示词与 Skills 两类筛选和搜索，保留科技蓝、小清新、暖白纸感、石墨四套主题。
-- `content/settings/market.json`：首页实时行情的自选列表（后台“站点设置 → 实时行情”可编辑），控制首屏行情卡片和导航下方滚动条显示哪些代码。`assets/market.js` 在浏览器中直接请求腾讯行情公开接口，开盘每 5 秒刷新报价、每分钟刷新分时走势；接口不可用时卡片显示“暂不可用”，不影响页面其他功能。
-- `tools/build.mjs`：按当前内容生成根目录 `index.html`，资源索引只筛选提示词和 Skills，小游戏和服务单独展示；文章、项目和 Mac 工具的源文件保留。`tools/export.mjs`：导出 `deployment/site/`，生成包不提交 Git。静态资源继续使用内容哈希版本 URL。
+- `content/` 存放后台编辑的内容。开启公开展示的文章进入手记，带「股票研究」标签的文章单独列在研究区。提示词与 Skills 支持搜索，工具箱默认先展示六项。收费条目只含公开介绍。
+- `content/settings/market.json` 对应后台「站点设置 → 实时行情」。股票研究窗口使用这份配置。`assets/market.js` 只在行情页可见且窗口处于前台时轮询腾讯行情。开盘期间每 5 秒刷新报价，每分钟刷新分时。接口不可用时不影响其他内容。
+- `tools/build.mjs` 读取 `templates/index.html` 和内容目录生成首页。精选作品的顺序和封面在 `works()` 中配置，标题与说明来自对应的产品或 Skill。窗口和应用样式在 `assets/desktop/`，窗口管理、快捷入口和研究卡在 `assets/desktop/os.js`，详情、筛选与配色在 `assets/skin.js`。个人署名和个人账号链接在 `publicCopy()` 中转为品牌展示，后台原稿保留。
+- `node tools/export.mjs` 导出 `deployment/site/`。生成包不提交 Git，脚本和样式链接带内容哈希。
 - `payment/`、`deploy/`：沿用既有支付、私有交付和发布备份门禁；私有配置、订单库和其他收费商品 ZIP 均不进入 Git 或静态发布包。按原文件 SHA-256 命名的量化风控 ZIP 是用户提供并明确要求公开的静态附件，内容与来源保持原样。
 - `.github/workflows/verify-site.yml`：分支和 PR 仅测试构建，不接触服务器或部署凭据。
 - `.github/workflows/content-deploy.yml`：沿用已上线 CMS 的静态发布流程，只发布公开内容，不重启支付服务。
@@ -48,6 +70,21 @@ CMS 已在既有生产站接入，可编辑文章、提示词和 Skills，默认
 
 `deployment/` 下的 YAML 是接入示例，实际工作流位于 `.github/workflows/`。CMS 原有生产验收记录保留；本次仅做非交易检查，不重新授权账号或创建订单。真实支付验收仍待另行授权。
 
+## 三个桌面应用的数据
+
+- 灵机影院的五部 GPT-6.3 Astra 短片直接播放 [OpenAI Showcase](https://developers.openai.com/showcase/videos) 的在线原片，封面为原片静帧。中文片名为本站译名，作者、英文原名和制作过程链接随影片切换。
+- 星空放映室的三部影片来自欧洲南方天文台。取帧和转码记录见 [影片来源](assets/desktop/films/CREDITS.txt)。变更片单时同步更新 `assets/desktop/features.js` 与 `templates/index.html` 里的可见署名。
+- 灵机实验室的 `ontology.js` 与 `scenes.js` 取自相邻通用本体项目的引擎和三份演示模型。像素画室与桌面壁纸共用 `scenery.js`，保存风景时只记录天色与随机种子。
+- 观澜的 `backtests.js` 来自观澜 V1.4.1 的 100 天和 250 天历史试算表，截止 2026-12-16 收盘。列依次为日期、沪深 300 点位、跟随涨势、下跌后反弹、放量创新高三组金额，每组先原方法后调整版。网页使用独立起点计算基准金额和回撤。页面不连接模拟账户、交易服务或个人研究库。腾讯行情仅在行情页或主动查询时加载，不能取得时不显示替代值。
+
 ## 小游戏来源
 
-游戏源码与试玩页继续保存在 `assets/games/`，首页保留 2048 和方块时间的试玩入口。此前实现的玩法参考与许可证说明见 [`assets/games/README.md`](assets/games/README.md)。
+GPT-6.3 Astra 精选来自两个 MIT 许可的项目。模型依据为作者仓库的说明和游戏清单。安装包含编译好的游戏，浏览时无需访问 GitHub。许可原文见 [LICENSES.txt](assets/desktop/astra/LICENSES.txt)。
+
+- [游园](https://github.com/Justaboringname/youyuan/tree/001e835ca439c91bfad6b9935409494ac196d292) 提供 3D 园林和封面。桌面端使用 WASD 移动、E 引路，手机上可使用底部触屏控制。需要 WebGL 2。
+- [43gg](https://github.com/JerryLiu369/43gg/tree/406622b260ce69264f83ac3d2302d08bbace2dee) 提供飞跃雪线、啵啵汽水厂、绳界和双生绣。封面为运行画面。游戏启动时才加载对应窗口，离开或最小化会暂停渲染。
+- 如需重新导入以上版本，在相邻 ai_games 已有依赖的情况下运行 `node tools/import-astra.mjs <43gg 源码目录> <youyuan 源码目录>`。该工具使用 esbuild 打包四个游戏组件并保留第三方许可，不运行上游仓库脚本。若升级版本，请更新版本记录、许可与游戏截图。
+
+`node tools/sync-arcade.mjs` 从相邻的 `ai_games/dist/static` 读取已构建的画廊和公开资料。该步骤不启动游戏服务，不导入数据库与个人成绩。桌面通过 `assets/ai-games/embedded.js` 和 `embedded.css` 接入游戏窗口、触控和暂停逻辑。重建站点无需依赖相邻项目。
+
+星空邮差保存在 `assets/desktop/postal.js`，其他小游戏源码与试玩页保存在 `assets/games/`，首页提供 2048、方块时间、坦克大战和像素跳跃的试玩入口与来源链接。此前实现的玩法参考与许可证说明见 [`assets/games/README.md`](assets/games/README.md)。

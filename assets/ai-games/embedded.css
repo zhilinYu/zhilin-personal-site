@@ -1,0 +1,22 @@
+html.embedded :is(header,footer),html.embedded main>.max-w-5xl>div:first-child{display:none}
+html.embedded main,html.embedded main>.max-w-5xl{padding:0;max-width:none}
+html.embedded main>.max-w-5xl>div:nth-child(2)>.relative{border-radius:0;height:max(305px,100dvh)}
+html.embedded main>.max-w-5xl>div:nth-child(2){margin-bottom:0}
+html.embedded canvas{touch-action:none}
+#touch-pad{display:none}
+@media(pointer:coarse),(max-width:590px){
+ html.driving main>.max-w-5xl>div:nth-child(2)>.relative{height:max(270px,100dvh - 55px)}
+ html.driving main>.max-w-5xl>div:nth-child(2){margin-bottom:55px}
+ #touch-pad{position:absolute;inset:max(270px,100dvh - 55px) 0 auto;display:flex;justify-content:center;gap:6px;background:#251e45;padding:6px}
+ #touch-pad button{font:700 17px/1 sans-serif;color:#241342;flex:1;max-width:100px;min-height:43px;touch-action:none;user-select:none;background:#e6d9ff;border-radius:4px}
+ #touch-pad button:active{background:#9cf3ce}
+ html.embedded .absolute.inset-0{padding:8px}
+ html.embedded .absolute.inset-0>div{padding:15px}
+ html.driving main>.max-w-5xl>div:nth-child(2)>.relative>.bottom-4{display:none}
+ html.embedded .bottom-4.flex{width:96%;gap:3px;bottom:5px;padding:4px}
+ html.embedded .bottom-4.flex button{font-size:11px;padding:4px 6px}
+ html.embedded .absolute.inset-x-4{inset-inline:6px;top:6px}
+ html.embedded .absolute.inset-x-4>div{flex-wrap:wrap;gap:4px;padding:4px}
+ html.embedded .absolute.inset-x-4 button{font-size:11px;padding:6px}
+ html.embedded main>.max-w-5xl>div:nth-child(2)>.rounded-3xl:not(.relative){padding:10px}
+}

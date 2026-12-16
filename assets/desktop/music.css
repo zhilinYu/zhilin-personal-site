@@ -1,0 +1,65 @@
+/* Controls for the desktop cassette player. */
+.music.on .i{color:var(--accent);stroke-width:2.8}
+.music span{max-width:6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.music b{font-size:12px}
+@media(min-width:721px){#music:not(.maxed){width:min(496px,76vw);height:min(646px,100dvh - 132px)}}
+#music .pane>*{max-width:540px;margin-inline:auto}
+.tape-switch,.transport,.sticker,.spools,.tape-footer,#tunes button{display:flex;align-items:center}
+.tape-switch{gap:9px;margin-bottom:16px}
+.tape-switch button,.transport button{
+  font-size:14px;font-weight:650;line-height:1.5;text-align:center;border:1.5px solid var(--fg);
+  padding:6px 9px;border-radius:4px;box-shadow:2px 2px var(--fg);white-space:nowrap
+}
+.tape-switch button{flex:1}
+.tape-switch button:hover,.transport button:hover{box-shadow:3px 3px var(--fg)}
+.tape-switch button:active,.transport button:active{box-shadow:none;transform:translate(2px,2px)}
+.tape-face{
+  position:relative;border:3px solid #26213e;color:#242139;border-radius:10px;
+  padding:10px 18px 8px;background:linear-gradient(#ffeab5 48%,#ff896c 48% 55%,#f56071 55% 62%,#945cc7 62% 69%,#ffeab5 69%);
+  box-shadow:inset 0 0 0 6px #413751,3px 3px var(--fg)
+}
+.sticker{gap:12px;font:700 17px/1.6 var(--mono);padding:5px 0}
+.sticker span{font-size:14px;background:#242139;color:white;padding:0 5px}
+.sticker strong{flex:1;border-bottom:1.5px solid;text-align:center;letter-spacing:.16em}
+.sticker small,.tape-footer{font:700 11px/1.4 var(--mono);letter-spacing:.08em}
+.spools{margin:5px auto 8px;width:66%;background:#28203f;padding:7px;gap:8%;border-radius:50px}
+.spools div{flex:1;height:21px;border:2px solid #0f0d25;background:repeating-linear-gradient(90deg,#8cbcc0 0 9%,#44315e 9% 11%)}
+.spools i{height:36px;width:36px;border:3px solid #faefda;border-radius:50%;background:repeating-conic-gradient(#fff3dc 0 17deg,transparent 17deg 60deg)}
+.spools i::after{content:'';display:block;background:#26213e;margin:6px;width:18px;height:18px;border-radius:50%}
+.tape-footer{justify-content:space-between;padding-block:3px}
+@media(prefers-reduced-motion:no-preference){
+  .running .spools i{animation:spool 3s linear infinite}
+  @keyframes spool {to{transform:rotate(360deg)}}
+}
+.transport{gap:9px;margin:16px 0 19px}
+.transport [data-prev],.transport [data-next]{font-size:11px;line-height:21px;letter-spacing:-1px}
+.transport [data-toggle]{background:var(--title);min-width:78px}
+.transport input{accent-color:var(--accent);flex:1;min-width:38px;margin-left:6px}
+#tunes button{width:100%;gap:14px;line-height:1.5;font-size:15px;border-bottom:1px dashed var(--rule);padding:9px 12px}
+#tunes button:hover:not([aria-pressed="true"]){background:var(--soft)}
+#tunes button span,#tunes small{font:12px/1.4 var(--mono)}
+#tunes button span{min-width:16px}
+#tunes small{margin-left:auto;opacity:.8}
+#retro-player{display:grid;place-content:center;justify-content:stretch;text-align:center;background:#29203e;color:#ffeecc;border-radius:9px;height:150px;font-size:15px}
+#retro-player span{color:#80eac8;font-size:35px}
+#retro iframe{display:block;border:0;width:100%;height:150px}
+#retro a{color:var(--accent);text-decoration:underline;white-space:nowrap}
+#retro .credits{margin:10px 0 16px}
+#music-status{text-align:center}
+@container(max-width:365px){
+  .transport{flex-wrap:wrap;justify-content:center}
+  .transport input{flex:1 0 95%;height:22px}
+  .transport button,.tape-switch button{font-size:12px;padding:6px}
+  .spools{width:83%}
+  .sticker{font-size:15px}
+  #tunes button{font-size:14px;gap:7px;padding:10px 6px}
+  #tunes small{font-size:11px}
+}
+@container(max-width:260px){
+  .tape-switch{gap:6px}
+  .tape-switch button{padding:5px 2px;font-size:11px}
+  .sticker small{display:none}
+  .transport{gap:6px}
+  .transport [data-toggle]{min-width:auto}
+  .tape-footer{font-size:9px}
+}

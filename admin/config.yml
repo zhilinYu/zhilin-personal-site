@@ -90,6 +90,7 @@
         {
           "name": "tags",
           "label": "标签",
+          "hint": "加入「股票研究」标签后，内容将单独显示在股票研究栏目。",
           "widget": "list",
           "required": false
         },
@@ -113,7 +114,7 @@
           "label": "作者／来源",
           "widget": "string",
           "required": false,
-          "default": "志林整理"
+          "default": "灵机派整理"
         },
         {
           "name": "url",
@@ -226,6 +227,7 @@
         {
           "name": "tags",
           "label": "标签",
+          "hint": "加入「股票研究」标签后，内容将单独显示在股票研究栏目。",
           "widget": "list",
           "required": false
         },
@@ -249,7 +251,7 @@
           "label": "作者／来源",
           "widget": "string",
           "required": false,
-          "default": "志林整理"
+          "default": "灵机派整理"
         },
         {
           "name": "url",
@@ -420,6 +422,7 @@
         {
           "name": "tags",
           "label": "标签",
+          "hint": "加入「股票研究」标签后，内容将单独显示在股票研究栏目。",
           "widget": "list",
           "required": false
         },
@@ -443,7 +446,7 @@
           "label": "作者／来源",
           "widget": "string",
           "required": false,
-          "default": "志林整理"
+          "default": "灵机派整理"
         },
         {
           "name": "url",
@@ -551,7 +554,7 @@
           "fields": [
             {
               "name": "enabled",
-              "label": "在首页显示实时行情",
+              "label": "在股票研究栏目显示实时行情",
               "widget": "boolean",
               "default": true
             },

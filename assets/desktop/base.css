@@ -1,0 +1,28 @@
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body,button,input,textarea{font-family:inherit;color:inherit}body,h1,h2,h3,p,figure,blockquote{margin:0}body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif}
+a{text-decoration:none;color:inherit}button{border:0;background:transparent;padding:0;cursor:pointer;font-size:inherit;line-height:inherit;text-align:inherit}button,a,input,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fc9253;outline-offset:4px}svg{display:block}img{display:block;width:100%}[hidden]{display:none!important}.i{width:1.23em;height:1.23em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}.gallery,.hamburger{display:inline-grid;place-items:center}.gallery{min-width:36px;min-height:36px}.hamburger{display:none}.gallery .i{width:20px;height:20px}
+.textlink,.action,.filter button{display:inline-flex;gap:8px;align-items:center;font-size:15px;font-weight:600}
+.actions,.filter{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px}
+.action,.filter button{padding:10px 20px;border-radius:var(--pill,40px);background:var(--accent);color:var(--on,#fff);line-height:1.6;transition:transform .2s}
+.action:hover{transform:translateY(-2px)}.filter{gap:7px}.filter button{font-size:13px;padding:6px 14px}.filter button[aria-pressed=false]{background:var(--soft);color:inherit}
+[data-idea]{container-type:inline-size}
+[data-idea] .actions{justify-content:space-between}
+[data-idea] .action:hover{transform:none;filter:brightness(1.08)}
+[data-idea] blockquote{min-height:3.7em}
+@container (max-width:420px){
+  [data-idea] blockquote{min-height:5.55em}
+  [data-idea] .actions{gap:10px}
+  [data-idea] .action{padding-inline:12px}
+}
+@container (max-width:285px){
+  [data-idea] blockquote{min-height:7.4em}
+  [data-idea] .actions{flex-direction:column;align-items:stretch}
+  [data-idea] .actions button{justify-content:center;min-height:40px}
+}
+.worksheet label{display:block;font-weight:600;font-size:14px;margin:12px 0}
+.worksheet small{display:block;margin-top:16px;color:var(--muted);line-height:1.6}
+.worksheet input,.worksheet textarea,.prompt{margin-top:6px;width:100%;display:block;resize:vertical;border:1px solid var(--rule);border-radius:var(--inset,9px);padding:10px;background:var(--soft);font-weight:400;font-size:16px;line-height:1.6}
+.worksheet textarea{height:82px}.prompt{min-height:215px}
+canvas.postal{display:block;width:100%;border-radius:var(--inset,12px);touch-action:none}
+.score{display:flex;justify-content:space-between;font:600 13px var(--mono);margin-bottom:10px}
+.game-help{font-size:14px;line-height:1.65}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}

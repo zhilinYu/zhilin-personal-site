@@ -256,6 +256,7 @@
       return buy(sku);
     });
   });
+  if (typeof location !== 'undefined' && location.protocol === 'file:') return;
   api('status').then(r => r.json()).then(data => {
     if (!data.available) return;
     const legacySkus = ['trend-leader', 'hot-money', 'countertrend', 'limit-up-pullback', 'research-bundle'];

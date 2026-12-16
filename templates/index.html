@@ -1,110 +1,407 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="graphite">
+<html lang="zh-CN" data-theme="paper">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#15181c">
-  <meta name="description" content="志林的 AI 投研空间：A 股研究提示词、投研 Skills、小游戏与一对一服务。">
-  <title>志林 · AI 投研空间</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2369d9ee'/%3E%3Ctext x='7' y='29' font-size='24' font-family='sans-serif' fill='%23071116'%3E志%3C/text%3E%3C/svg%3E">
-  <script>(()=>{const allowed=["tech","fresh","paper","graphite"];const query=new URLSearchParams(location.search).get("theme");let theme=allowed.includes(query)?query:"";try{const saved=localStorage.getItem("zhilin-site-theme");if(!theme&&allowed.includes(saved))theme=saved}catch{}if(theme)document.documentElement.dataset.theme=theme})()</script>
-  <link rel="stylesheet" href="assets/skin.css">
-  <link rel="stylesheet" href="assets/creative-space.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>灵机派 OS · 成都像素桌面</title>
+  <meta name="theme-color" content="#efeaff">
+  <meta name="description" content="从成都的屋顶打开灵机派。一些灵感，在这里变成作品。去灵机影院看星空，在灵机实验室做实验，在股票研究里体验观澜。">
+  <meta property="og:title" content="灵机派 OS · 成都像素桌面">
+  <meta property="og:image" content="assets/desktop/desk.webp">
+  <link rel="preload" as="image" href="assets/desktop/desk.webp">
+  <link rel="icon" type="image/svg+xml" href="assets/desktop/flower.svg">
+  <script>(()=>{const allowed=["tech","fresh","paper","graphite"];const query=new URLSearchParams(location.search).get("theme");let theme=allowed.includes(query)?query:"";try{const saved=localStorage.getItem("lingjipai-theme");if(!theme&&allowed.includes(saved))theme=saved}catch{}if(theme)document.documentElement.dataset.theme=theme})()</script>
+
+  <link rel="stylesheet" href="assets/desktop/base.css">
+  <link rel="stylesheet" href="assets/desktop/os.css">
+  <link rel="stylesheet" href="assets/desktop/apps.css">
+  <link rel="stylesheet" href="assets/desktop/system.css">
+  <link rel="stylesheet" href="assets/desktop/features.css">
+  <link rel="stylesheet" href="assets/desktop/music.css">
 </head>
 <body>
-  <div class="site-shell" id="top" data-page-anchor>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="志林个人主页">
-        <span class="brand-calligraphy">志林</span>
-        <span class="brand-name">AI 投研空间</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">目录 <span>＋</span></button>
-      <nav class="main-nav" id="main-nav" aria-label="主导航">
-        <a href="#library" data-filter-link="prompt">提示词</a>
-        <a href="#library" data-filter-link="skill">Skills</a>
-        <a href="#agents">智能体</a>
-        <a href="#play">小游戏</a>
-        <a href="#services">服务</a>
-        <label class="theme-picker"><span>主题</span><select data-theme-select aria-label="选择网站主题"><option value="tech">水墨蓝</option><option value="fresh">小清新</option><option value="paper">暖白纸感</option><option value="graphite">石墨暗色</option></select></label>
-      </nav>
-    </header>
-    <div class="market-ticker" data-market-ticker aria-label="A 股行情滚动条" hidden><div class="market-ticker-track" data-market-track></div></div>
-
-    <main>
-      <section class="hero" data-page-anchor id="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="hero-kicker"><span>BUILD THINGS</span><span>AI · RESEARCH · STOCKS</span></p>
-          <h1 id="hero-title">用 AI，<br>把投研做得更有条理。</h1>
-          <p class="hero-description">从资料整理到信息核验，<br>让研究过程更清晰。</p>
-          <p class="hero-bio">我是志林，分享 AI 投研提示词、研究工具与使用方法。</p>
-          <p class="hero-subjects">提示词 · Skills · 智能体 · 小游戏 · 服务</p>
-          <div class="hero-actions">
-            <a class="hero-discover" href="#library" data-filter-link="prompt"><span aria-hidden="true">↓</span> 探索资源</a>
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="px-cinema" viewBox="0 0 32 32"><path d="m10 2 6 6 6-6M7 26v4m17-4v4"/><path fill="#f88279" d="M2 10h2V8h24v2h2v15h-2v2H4v-2H2Z"/><path fill="#392d59" d="M5 11h17v13H5Z"/><path fill="#ffe484" stroke="none" d="M11 13h2v1h2v2h2v2h-2v2h-2v1h-2Z"/><path stroke="#fff3c8" stroke-width="3" d="M24 13h3m-3 5h3"/><path d="M24 23h3"/></symbol>
+  <symbol id="px-lab" viewBox="0 0 32 32"><path fill="#c8f6ff" d="M11 3h10v3h-2v7h2v3h2v3h2v3h2v6H5v-6h2v-3h2v-3h2v-3h2V6h-2Z"/><path fill="#31d5ac" stroke="none" d="M12 17h4v2h6v2h2v3h2v3H6v-4h2v-3h4Z"/><path stroke="#fff" d="M15 8v5m-4 10h3m4-2h2"/><path d="M12 6h8"/><path fill="#fff198" d="M24 6h4v4h-4zM5 11h3v3H5z"/></symbol>
+  <symbol id="px-wallpaper" viewBox="0 0 32 32"><path fill="#fff5e5" d="M2 5h28v22H2Z"/><path stroke="none" fill="#96cbfe" d="M5 8h22v16H5Z"/><path fill="#ffe673" stroke="none" d="M20 10h5v5h-5Z"/><path fill="#5ad6aa" d="m5 23 8-10 6 7 4-3 4 6Z"/></symbol>
+  <symbol id="px-projects" viewBox="0 0 32 32"><path fill="#ffab50" d="M2 8h2V6h9v2h3v2h12v2h2v14H2Z"/><path fill="#ffda59" d="M2 13h28v13H2Z"/><path d="M4 15h20" stroke="#fff5ad"/><path d="M4 24h24v-6" stroke="#f59539"/></symbol>
+  <symbol id="px-research" viewBox="0 0 32 32"><path d="M3 5h26v22H3Z" fill="#f9efff"/><path d="M3 5h26v6H3Z" fill="#54d5ba"/><path d="M6 8h2m2 0h2"/><path stroke="#37a68b" d="m6 22 6-6 4 4 8-8m-5 1h5v5"/></symbol>
+  <symbol id="px-spark" viewBox="0 0 32 32"><path fill="#ffb025" d="M14 3h3v6h3v3h4v2h6v4h-6v2h-4v3h-3v6h-3v-6h-3v-3H8v-2H2v-4h6v-2h3V9h3Z"/><path stroke="#fff8af" stroke-width="3" d="M9 16h5v-5m12-8v6m-3-3h6"/></symbol>
+  <symbol id="px-about" viewBox="0 0 32 32"><path fill="#bfabff" d="M5 3h22v20H5Zm8 20h6v3h5v2H8v-2h5z"/><path fill="#75e3d7" d="M8 6h16v13H8z"/><path d="M13 9v3m6-3v3m-6 2v1h6v-1"/></symbol>
+  <symbol id="px-flower" viewBox="0 0 32 32"><path fill="#fb94c3" d="M12 3h8v3h2v5h6v2h2v6h-2v2h-6v5h-2v3h-8v-3h-2v-5H4v-2H2v-6h2v-2h6V6h2Z"/><path fill="#ffd668" d="M12 12h8v8h-8Z"/></symbol>
+  <symbol id="px-music" viewBox="0 0 32 32"><path d="M25 4 11 8v14H5v5h7V12l12-3v10h-5v5h7V4Z" fill="#e594f3"/></symbol>
+  <symbol id="px-library" viewBox="0 0 32 32"><path fill="#ea7a47" d="m4 11 12-6 12 6v12l-12 6-12-6Z"/><path fill="#ffd590" d="m4 11 12-6 12 6-12 6Z"/><path d="M16 17v12M11 8l11 6v6" stroke="#54405c"/><path stroke="#fff1cb" d="m6 15 5 2"/></symbol>
+  <symbol id="px-articles" viewBox="0 0 32 32"><path fill="#c796ff" d="M6 5h18v23H6Z"/><path d="M9 25h15" stroke="#fff"/><path d="M9 6h15v16H9Z" fill="#ffe2f4"/><path d="M12 10h8m-8 4h6"/><path fill="#ffc744" d="m15 24 2-6L28 7l3 3-11 12Z"/></symbol>
+  <symbol id="px-play" viewBox="0 0 32 32"><path fill="#8872e8" d="M4 13h3v-3h18v3h3v3h2v10h-7v-2h-2v-3H11v3H9v2H2V16h2Z"/><path fill="#ebe3ff" d="M4 12h3V9h18v3h3v3h2v8h-6v-2h-3v-2H11v2H8v2H2v-8h2Z"/><path d="M7 15h7m-4-4v8"/><path stroke="#ff6585" stroke-width="3" d="M19 16h3"/><path stroke="#6a54cf" stroke-width="3" d="M23 13h3"/></symbol>
+  <symbol id="px-services" viewBox="0 0 32 32"><path fill="#ffb992" d="M3 6h26v18H14l-6 4v-4H3z"/><path d="M8 13h16M8 18h11"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="prompt" viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v11q0 2-2 2h-9l-6 4v-4H4q-2 0-2-2V5q0-2 2-2ZM7 9h10M7 13h5"/></symbol>
+    <symbol id="skill" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+</svg>
+<main class="workspace" id="top" data-page-anchor>
+  <header>
+    <button id="start" aria-controls="start-menu" aria-expanded="false" data-icon="flower">灵机派 OS</button>
+    <div class="menus">
+      <button data-app="about">关于灵机派</button><button id="rearrange">排列窗口</button><button data-app="wallpaper" class="personalize">换壁纸</button>
+      <button data-app="services">服务与合作</button><button data-app="help">帮助</button>
+    </div>
+    <div class="rightbar">
+      <button class="mobile-wall" data-app="wallpaper" aria-label="更换壁纸" data-icon="wallpaper"></button>
+      <button class="music" data-app="music" aria-label="打开灵机随身听" title="背景音乐和怀旧歌单"><svg class="i" viewBox="0 0 24 24"><path d="M3 11v2m4.5-6v10M12 3v18m4.5-14v10M21 9v6"/></svg><span>随身听</span><b aria-hidden="true">▾</b></button>
+      <button id="clock-button" aria-label="打开日历" aria-expanded="false" aria-controls="calendar"><time data-clock>--:--</time></button>
+      <button class="gallery" id="overview" title="显示桌面或恢复窗口" aria-label="显示桌面或恢复窗口"><svg class="i" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg></button>
+    </div>
+  </header>
+  <button id="rooftop" aria-label="摸摸屋顶的白猫"><span role="status"></span></button>
+  <div class="desktop" role="group" aria-label="桌面程序">
+    <button class="app" data-app="cinema" data-icon="cinema"><span>灵机影院</span></button>
+    <button class="app" data-app="lab" data-icon="lab"><span>灵机实验室</span></button>
+    <button class="app" data-app="research" data-icon="research" title="股票研究 · 观澜"><span>股票研究</span></button>
+    <button class="app" data-app="play" data-icon="play"><span>游戏厅</span></button>
+    <button class="app" data-app="projects" data-icon="projects"><span>作品集</span></button>
+    <button class="app" data-app="library" data-icon="library"><span>工具箱</span></button>
+    <button class="app" data-app="articles" data-icon="articles"><span>创作手记</span></button>
+    <button class="app" data-app="spark" data-icon="spark"><span>灵机一闪</span></button>
+  </div>
+  <div id="desk-menu" role="group" aria-label="桌面快捷菜单" hidden>
+    <button data-app="wallpaper" data-icon="wallpaper">更换桌面壁纸</button>
+    <button data-next-wall data-icon="spark">下一张壁纸</button>
+    <button data-tidy data-icon="projects">整理桌面图标</button>
+    <button data-arrange data-icon="about">层叠排列窗口</button>
+    <button data-desktop data-icon="flower">显示桌面</button>
+  </div>
+  <div id="calendar" hidden>
+    <div><strong></strong><button data-month="-1" aria-label="上个月">‹</button><button data-month="1" aria-label="下个月">›</button></div>
+    <div id="month-days"></div>
+    <div><time></time><button id="today" class="link">今天</button></div>
+  </div>
+  <div id="window-menu" class="popup" role="group" aria-label="窗口操作" hidden>
+    <button data-command="restore">还原窗口</button>
+    <button data-command="minimize">最小化</button>
+    <button data-command="maximize">最大化</button>
+    <button data-command="left">贴到左侧</button>
+    <button data-command="right">贴到右侧</button>
+    <button data-command="close">关闭窗口</button>
+  </div>
+  <div id="snap-preview" hidden></div>
+  <div id="windows">
+    <section class="window" id="wallpaper" data-page-anchor data-title="个性化" hidden>
+      <div class="pane">
+        <div class="section-title"><h2>桌面壁纸</h2><button class="link" data-next-wall>下一张 →</button></div>
+        <div class="wall-list"></div>
+        <div class="wall-choose">
+          <input type="file" accept="image/jpeg,image/webp,image/png" id="wall-file" hidden>
+          <button class="more" data-pick>＋ 从本机选择图片</button>
+          <button class="link" data-forget hidden>移除本机图片</button>
+        </div>
+        <p class="credits" id="wall-status" role="status">支持 JPG、PNG、WebP。图片仅在此浏览器保存。</p>
+        <label class="themes">窗口配色<select data-theme-select aria-label="个性化窗口配色"><option value="paper">屋顶晚霞</option><option value="fresh">薄荷清晨</option><option value="tech">海盐蓝</option><option value="graphite">午夜紫</option></select></label>
+        <div class="themes"><button class="link" data-tidy>整理桌面图标</button><button class="link" data-desktop>显示桌面</button></div>
+      </div>
+    </section>
+    <section class="window wide" id="cinema" data-page-anchor data-title="灵机影院" hidden>
+      <div class="pane">
+        <div class="section-title">
+          <h2>灵机影院</h2>
+          <div class="film-tabs" role="group" aria-label="切换片单">
+            <button data-season="astra" aria-pressed="true">GPT-6.3 Astra</button>
+            <button data-season="eso" aria-pressed="false">星空放映室</button>
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true"><img src="assets/visuals/invest-hero-light.webp" alt=""></div>
-        <aside class="market-card" data-market-card data-state="loading" aria-label="A 股行情参考">
-          <header class="market-head"><span class="market-status"><i aria-hidden="true"></i><b data-market-status>连接中</b><span>行情参考</span></span><time class="market-time" data-market-time>--:--:--</time></header>
-          <ol class="market-list" data-market-list></ol>
-          <footer class="market-foot">腾讯行情 · 可能延迟，仅供参考，不构成投资建议</footer>
-        </aside>
-        <p class="hero-aside">工具辅助研究，<br>判断仍需独立<br>思考与复核。</p>
-        <aside class="update-panel" aria-label="资源数量">
-          <span><!-- CMS:UPDATE_DATE --></span><span><!-- CMS:RESOURCE_COUNT --></span>
-          <span><!-- CMS:PROMPT_COUNT --></span><span><!-- CMS:SKILL_COUNT --></span>
-        </aside>
-      </section>
-
-      <section class="featured-section featured-prompts" id="prompt-feature" data-page-anchor aria-labelledby="prompt-feature-title">
-        <div class="featured-intro"><p class="feature-number"><strong>01</strong> PROMPT<br> RESOURCE</p><h2 id="prompt-feature-title">提示词资源</h2><h3>为 A 股研究准备的提示词</h3><p>覆盖趋势、短线、风险与复盘，辅助整理研究线索。</p><a class="feature-link" href="#library" data-filter-link="prompt"><span>→</span> 进入资源库</a></div>
-        <div class="prompt-covers"><!-- CMS:FEATURED_PROMPTS --></div>
-      </section>
-      <section class="featured-section featured-skills" id="skills-feature" data-page-anchor aria-labelledby="skills-feature-title">
-        <div class="featured-intro"><p class="feature-number"><strong>02</strong> SKILLS</p><h2 id="skills-feature-title">Skills</h2><p>将五种研究方法整理为 Skill，<br>按步骤运行、查看与复核。</p><a class="feature-link text-only" href="#library" data-filter-link="skill">探索 Skills <span>→</span></a></div>
-        <div class="skill-highlights"><!-- CMS:FEATURED_SKILLS --></div>
-      </section>
-      <section class="featured-section featured-agents" id="agents" data-page-anchor aria-labelledby="agents-title">
-        <div class="featured-intro"><p class="feature-number"><strong>03</strong> AI AGENT</p><h2 id="agents-title">智能体</h2><p>把 AI 助手带进<br>日常交流与工作。</p></div>
-        <button class="agent-feature" type="button" data-open="blue-tuanzi"><span class="agent-image"><img src="assets/blue-tuanzi.png" alt=""></span><span class="agent-copy"><small>AI PERSONAL ASSISTANT</small><strong>蓝团子</strong><span>接入微信的 AI 私人助理，支持日常交流、记忆和定时任务。</span><span class="agent-link">了解蓝团子 →</span></span></button>
-      </section>
-      <section class="featured-section play-section" id="play" data-page-anchor aria-labelledby="play-title">
-        <div class="featured-intro"><p class="feature-number"><strong>04</strong> MINI GAMES</p><h2 id="play-title">小游戏</h2><p>在轻松的游戏中，<br>感受 AI 与创意的乐趣。</p></div>
-        <div class="games-area"><div class="games-grid">
-          <article class="game-card-wrap"><a class="game-card game-2048" href="assets/games/2048.html"><div class="game-card-copy"><h3>2048</h3><p>经典的数字游戏，<br>在简单中寻找策略与乐趣。</p><span class="circle-arrow" aria-label="开始 2048">→</span></div><div class="game-art game-art-2048" aria-hidden="true"><span>2</span><span>4</span><span>8</span><span>16</span><span>32</span><span>2048</span></div></a><div class="game-source"><span>玩法参考</span> <a href="https://github.com/gabrielecirulli/2048/tree/478b6ec346e3787f589e4af751378d06ded4cbbc" target="_blank" rel="noopener noreferrer">Gabriele Cirulli · MIT ↗</a></div></article>
-          <article class="game-card-wrap"><a class="game-card game-tetris" href="assets/games/tetris.html"><div class="game-card-copy"><h3>方块时间</h3><p>让下落的方块，<br>拼出属于你的专注时刻。</p><span class="circle-arrow" aria-label="开始方块时间">→</span></div><div class="game-art game-art-tetris" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></a><div class="game-source"><span>玩法参考</span> <a href="https://github.com/dionyziz/canvas-tetris/tree/4e497d1c858914f0a1f0818698029d1c7dad090b" target="_blank" rel="noopener noreferrer">Dionysis Zindros · MIT ↗</a></div></article>
-          <article class="game-card-wrap"><a class="game-card" href="assets/games/tank-battle/index.html"><div class="game-card-copy"><h3>坦克大战</h3><p>驾驶坦克、躲避炮火，<br>守住你的阵地。</p><span class="circle-arrow" aria-label="开始坦克大战">→</span></div><div class="game-art game-art-arcade" aria-hidden="true"><span>▰</span><small>TANK<br>BATTLE</small></div></a><div class="game-source"><span>开源游戏</span> <a href="https://github.com/zhouyongxin168168-afk/tank-battle/tree/9cd701137b8f3887d5b35e5d69a9b69d2d03bf10" target="_blank" rel="noopener noreferrer">Tank Battle · MIT ↗</a></div></article>
-          <article class="game-card-wrap"><a class="game-card" href="assets/games/pixel-hop/index.html"><div class="game-card-copy"><h3>像素跳跃</h3><p>穿过平台与障碍，<br>在像素世界里冒险。</p><span class="circle-arrow" aria-label="开始像素跳跃">→</span></div><div class="game-art game-art-arcade game-art-hop" aria-hidden="true"><span>▟</span><small>PIXEL<br>HOP</small></div></a><div class="game-source"><span>开源游戏</span> <a href="https://github.com/stm1978/retro-platformer/tree/9835295888c7cb8afa795ca2a31707a65167c2ea" target="_blank" rel="noopener noreferrer">Pixel Hop Twins · MIT / CC0 ↗</a></div></article>
-        </div><p class="source-note">2048 与方块时间由志林独立编写，链接为玩法参考。</p></div>
-      </section>
-      <section class="featured-section services-section" id="services" data-page-anchor aria-labelledby="service-title">
-        <div class="featured-intro"><p class="feature-number"><strong>05</strong> SERVICES</p><h2 id="service-title">我的服务</h2><p>从工具配置到流程定制，<br>了解 AI 工具的使用方法。</p></div>
-        <div class="services-area"><div class="service-feature-grid"><!-- CMS:FEATURED_SERVICES --></div></div>
-      </section>
-      <section class="library-section" id="library" data-page-anchor aria-labelledby="library-title">
-        <details class="library-drawer" id="library-drawer">
-        <summary>收起资源库 <span aria-hidden="true">−</span></summary>
-        <div class="section-heading library-heading">
-          <div><p class="section-kicker">01 &nbsp; PROMPTS &amp; SKILLS</p><h2 id="library-title">提示词与 Skills</h2></div>
-          <p class="section-note">按类型查找 A 股研究提示词与 Skills。</p>
-          <button class="purchase-history" type="button" id="myPurchases">我的购买 ↗</button>
+        <div class="screening">
+          <div>
+            <div class="screen"><video controls playsinline preload="none" aria-label="短片"></video><button class="projector" aria-label="播放影片">▶</button></div>
+            <div class="film-title"><h3 id="film-name"></h3><button class="link" data-next-film>下一部 →</button></div>
+            <p id="film-description"></p>
+            <button class="link" id="pond-trip" hidden>去《游园》提灯找锦鲤 →</button>
+            <p id="film-error" role="status" hidden>视频暂时无法播放，请重试或打开原作页面。</p>
+            <div id="film-source"><div><strong></strong><span></span></div><a target="_blank" rel="noopener noreferrer">原片与幕后 ↗</a></div>
+          </div>
+          <div class="playlist" aria-label="片单"></div>
         </div>
-        <div class="library-controls" id="library-controls" data-library-filter="library">
-          <div class="filter-list" id="filter-list" role="group" aria-label="筛选资源类别"><!-- CMS:RESOURCE_FILTERS --></div>
-          <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" data-search-input placeholder="搜索提示词或 Skills" aria-label="搜索提示词和 Skills"></label>
+        <div class="film-credits" hidden>
+          <div>影像来源 · <a href="https://www.eso.org/public/copyright/" target="_blank" rel="noopener">欧洲南方天文台</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · 视频已转码，封面取自原片</div>
+          <div><a href="https://www.eso.org/public/videos/paranaltimelapse/" target="_blank" rel="noopener">01 原片 ↗</a>　ESO/S. Guisard (<a href="https://www.eso.org/~sguisard" target="_blank" rel="noopener">www.eso.org/~sguisard</a>)</div>
+          <div><a href="https://www.eso.org/public/videos/eso1706e/" target="_blank" rel="noopener">02 原片 ↗</a>　ESO/L. Calçada/<a href="https://www.spaceengine.org/" target="_blank" rel="noopener">spaceengine.org</a></div>
+          <div><a href="https://www.eso.org/public/videos/eso1907d/" target="_blank" rel="noopener">03 原片 ↗</a>　Jordy Davelaar et al./Radboud University/BlackHoleCam</div>
         </div>
-        <div class="topic-filters"><span>按主题</span><div class="filter-list" role="group" aria-label="按主题筛选资源"><!-- CMS:TOPIC_FILTERS --></div></div>
-        <p class="result-line" id="result-line" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="window wide" id="lab" data-page-anchor data-title="灵机实验室" hidden>
+      <div class="pane">
+        <div class="section-title"><h2>灵机实验室</h2><small>INTERACTIVE / 03</small></div>
+        <div class="research-tabs" aria-label="选择实验">
+          <button data-scene="physical">茶杯与探头</button><button data-scene="drama">镜头连续性</button><button data-scene="art">像素画室</button>
+        </div>
+        <div id="evidence">
+          <div class="experiment"><canvas width="154" height="96" aria-hidden="true"></canvas><div><small class="eyebrow"></small><h3></h3><p></p></div></div>
+          <div class="scene-steps"></div>
+          <div id="findings" class="findings" aria-live="polite"></div>
+          <p class="credits">通用本体引擎 · 虚构示例 · 只使用当前时点已收到的记录</p>
+        </div>
+        <div id="art" hidden>
+          <canvas width="480" height="270" aria-label="程序生成的像素风景"></canvas>
+          <div class="actions">
+            <button class="more" data-random-scene>随机风景 ↻</button>
+            <label>天色 <select aria-label="天色" id="art-light"><option value="lake">月下松林</option><option value="ocean">海风灯塔</option><option value="alpine">雪山清晨</option></select></label>
+            <button class="link" data-as-wall>设为壁纸</button><button class="link" data-save-art>保存 PNG ↓</button>
+          </div>
+          <p class="credits" id="art-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="window about" id="about" data-page-anchor data-title="关于灵机派" hidden>
+      <div class="pane">
+        <section class="welcome" id="hero" data-page-anchor>
+          <div class="portrait"><img src="assets/desktop/avatar.webp" alt="灵机派的像素向导" width="320" height="320"><span>✦</span></div>
+          <div><div class="hello">// HELLO, WORLD!</div><h1>灵机派<span aria-hidden="true">_</span></h1>
+            <b>AI 创作 &amp; 独立开发</b>
+            <p>一些灵感，在这里变成作品。</p>
+            <div class="apps-row"><button data-app="projects">打开作品集 <svg class="i"><use href="#arrow"/></svg></button><button data-app="spark">灵机一闪</button></div>
+          </div>
+        </section>
+        <div class="footnote"><span><i></i> 中国 · 成都</span><button data-wechat aria-haspopup="dialog"><svg viewBox="0 0 28 22" aria-hidden="true"><path fill="currentColor" d="M4 17 1 21l6-2C-1 16-2 8 3 4c5-5 16-4 18 3C12 5 6 12 9 18Z"/><ellipse fill="currentColor" cx="18.3" cy="14" rx="8.4" ry="6.8"/><path fill="currentColor" d="m21 19 5 3-2-5Z"/><path stroke="var(--box)" stroke-width="2.2" d="M6 8h2m4-2h2m0 7h2m5 0h2"/></svg>加我微信 ↗</button></div>
+      </div>
+    </section>
+    <section class="window" id="projects" data-page-anchor data-title="作品集" hidden>
+      <div class="pane"><span id="agents" data-page-anchor></span>
+        <div class="section-title"><h2>精选作品</h2><button class="link" data-app="services">服务与合作 ↗</button></div>
+        <div class="flagships">
+          <button data-app="cinema" data-icon="cinema">灵机影院</button>
+          <button data-app="lab" data-icon="lab">灵机实验室</button>
+          <button data-app="research" data-icon="research">股票研究</button>
+        </div>
+        <div class="works"><!-- CMS:WORKS --></div>
+      </div>
+    </section>
+    <section class="window wide" id="library" data-page-anchor data-title="工具箱" hidden>
+      <div class="pane">
+        <div class="section-title"><h2>AI 工具箱</h2><small><!-- CMS:PROMPT_COUNT --> 条提示词 · <!-- CMS:SKILL_COUNT --> 个 Skills</small></div>
+        <div id="library-controls">
+          <div class="filter-list" role="group" aria-label="资源类别"><!-- CMS:RESOURCE_FILTERS --></div>
+          <input type="search" data-search-input placeholder="搜索提示词或 Skills" aria-label="搜索提示词和 Skills">
+        </div>
+        <div class="topic-filters" role="group" aria-label="按主题筛选"><!-- CMS:TOPIC_FILTERS --></div>
+        <p id="result-line" aria-live="polite"></p>
         <div class="resource-grid" id="resource-grid"><!-- CMS:RESOURCE_CARDS --></div>
-        <button class="load-more" id="load-more" type="button" hidden>继续展开 <span>↓</span></button>
-        <p class="library-note">详情保留可公开内容、来源与许可；原有购买记录仍可找回。</p>
-        </details>
-      </section>
-
-    </main>
-
-    <footer class="site-footer">
-      <a class="brand footer-brand" href="#top"><span class="brand-calligraphy">志林</span><span class="brand-name">AI 投研空间</span></a>
-      <p>© 2026 喻志林 · 灵机派 <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">渝ICP备2026011149号</a></p>
-    </footer>
+        <p id="no-results" hidden>没有找到匹配的工具。<button class="link" data-filter-link="all">清除筛选</button></p>
+        <button class="more" id="load-more" aria-controls="resource-grid" hidden>展开全部资源</button>
+      </div>
+    </section>
+    <section class="window" id="articles" data-page-anchor data-title="创作手记" hidden>
+      <div class="pane">
+        <div class="section-title"><h2>创作手记</h2><small>NOTES.TXT</small></div>
+        <div class="notes" id="notes"><!-- CMS:ARTICLES --></div>
+      </div>
+    </section>
+    <section class="window wide" id="research" data-page-anchor data-title="股票研究" hidden>
+      <div class="pane">
+        <div class="section-title"><h2>股票研究</h2><button id="myPurchases" class="link">我的购买 ↗</button></div>
+        <div class="research-tabs" role="group" aria-label="研究栏目">
+          <button aria-pressed="true" data-view="tools">炒股提示词</button>
+          <button aria-pressed="false" data-view="compare">观澜 · 历史试算</button>
+          <button aria-pressed="false" data-view="market">行情与自选</button>
+          <button aria-pressed="false" data-view="journal">研究手记</button>
+          <button aria-pressed="false" data-view="card">写研究卡</button>
+          <button aria-pressed="false" data-view="experiment">时间穿越实验</button>
+        </div>
+        <div data-tab="tools">
+          <div id="prompt-feature" data-page-anchor><!-- CMS:RESEARCH_PROMPTS --></div>
+          <div id="skills-feature" data-page-anchor><!-- CMS:RESEARCH_SKILLS --></div>
+          <p class="credits">已购买的内容可从右上角「我的购买」找回。</p>
+        </div>
+        <div data-tab="compare" hidden>
+          <div class="compare-top"><select id="strategy" aria-label="试算方法"><option>跟随涨势</option><option>下跌后反弹</option><option>放量创新高</option></select>
+            <div><button data-period="100" aria-pressed="true">100 日</button><button data-period="250" aria-pressed="false">250 日</button></div></div>
+          <p class="credits" id="period"></p>
+          <div class="graph-box">
+            <div class="series-values"></div>
+            <svg id="curves" viewBox="0 0 660 154" preserveAspectRatio="none" role="img" aria-label="调整后、原方法和沪深300的历史试算曲线"></svg>
+            <input type="range" min="0" id="day" aria-label="查看逐日金额">
+            <div class="readout"><output for="day"></output><button class="link" data-end>回到期末 ↗</button></div>
+          </div>
+          <p id="comparison"></p>
+          <details class="method"><summary>试算方法与数据限制</summary>
+            <p>观澜 V1.4.1 历史模拟。每组以 10 万元独立起算，每 5 个交易日选股，下一交易日开盘模拟，最多持有 5 只。调整版按沪深 300 相对 20 日均价与 20 个交易日前收盘价的表现，减少或暂停新投入。</p>
+            <p>每万元单边费用按 15 元估计。使用未复权收盘价，不计分红送转、利息和排队成交。两段区间有重叠。部分昨收价存在差异，个股价格未全部双源核验，调整版未逐笔独立复算。历史试算不代表实际账户或未来表现。</p>
+          </details>
+        </div>
+        <div data-tab="market" hidden>
+          <aside class="market-card" data-market-card data-state="loading" aria-label="A 股行情参考">
+            <div class="market-head"><b data-market-status>连接中</b><span>腾讯行情 · 可能延迟</span><time data-market-time>--:--:--</time></div>
+            <ol data-market-list></ol>
+          </aside>
+          <div class="market-ticker" data-market-ticker aria-label="行情滚动条" hidden><div data-market-track></div></div>
+          <div class="watch"><form><input type="search" aria-label="沪深个股代码" placeholder="沪深个股代码，如 600519" maxlength="6" inputmode="numeric" pattern="[036][0-9]{5}" required><button class="more">查询</button></form>
+            <div role="status" id="lookup"></div><div id="favorites"></div>
+          </div>
+        </div>
+        <div class="notes" data-tab="journal" hidden><!-- CMS:RESEARCH_NOTES --></div>
+        <div data-tab="experiment" hidden><div id="stock-evidence"></div></div>
+        <form class="worksheet" data-tab="card" hidden>
+          <label>研究对象<input name="subject" placeholder="公司或行业"></label>
+          <label>来源与日期<input name="source" placeholder="公告、财报或原文链接"></label>
+          <label>已知事实<textarea name="facts" placeholder="注明数据单位与报告期"></textarea></label>
+          <label>待验证的问题<textarea name="questions" placeholder="哪些新信息会改变你的判断？"></textarea></label>
+          <div class="actions"><button type="button" class="action" data-export>导出研究卡 ↓</button><span role="status" data-save>仅保存在当前浏览器</span></div>
+        </form>
+        <p class="disclaimer">仅供学习和研究，不构成投资建议。</p>
+      </div>
+    </section>
+    <section class="window wide" id="play" data-page-anchor data-title="游戏厅" hidden>
+      <div class="pane">
+        <div class="section-title"><h2>游戏厅</h2><small>ARCADE.EXE</small></div>
+        <div id="game-stage" hidden><div><button class="link" data-exit-game>← 返回游戏厅</button><span id="playing-title"></span><button class="link" data-enlarge>全屏 ↗</button></div><div id="cartridge"></div></div>
+        <div id="game-library">
+        <div class="astra-heading"><h3>GPT-6.3 Astra 精选</h3><small>5 款 · 本地可玩</small></div>
+        <div class="astra-games">
+          <button data-astra="youyuan">
+            <img src="assets/desktop/astra/youyuan.jpg" alt=""><span><small>3D 漫游 · 键鼠推荐</small><b>游园 · 姑苏夜游</b><em>提灯过桥，点亮十四处风景。</em></span>
+          </button>
+          <button data-astra="snow-rush"><img src="assets/desktop/astra/snow-rush.jpg" alt=""><span><b>飞跃雪线</b><small>按住加速，松手腾空</small></span></button>
+          <button data-astra="mothloom"><img src="assets/desktop/astra/mothloom.jpg" alt=""><span><b>双生绣</b><small>在两翼之间穿针引线</small></span></button>
+          <button data-astra="boba-soda"><img src="assets/desktop/astra/boba-soda.jpg" alt=""><span><b>啵啵汽水厂</b><small>画个圈，收走同色泡泡</small></span></button>
+          <button data-astra="ropebound"><img src="assets/desktop/astra/ropebound.jpg" alt=""><span><b>绳界</b><small>绕回起点，围住追光兽</small></span></button>
+        </div>
+        <div class="game-attribution">
+          <a href="https://github.com/Justaboringname/youyuan" target="_blank" rel="noopener noreferrer">游园 · Yihan Zhu ↗</a>
+          <a href="https://github.com/JerryLiu369/43gg" target="_blank" rel="noopener noreferrer">其余四款 · JerryLiu369 ↗</a>
+          <a href="assets/desktop/astra/LICENSES.txt" target="_blank" rel="noopener">MIT 许可</a>
+        </div>
+        <div class="astra-heading"><h3>常驻游戏</h3><a class="link" href="assets/ai-games/index.html" target="_blank" rel="noopener">完整 AI 游戏画廊 ↗</a></div>
+        <div class="carts">
+          <button data-slug="sky-drift-3d"><canvas width="136" height="78"></canvas><b>蔚蓝群岛</b><small>飞行 · 3D</small></button>
+          <button data-slug="cyber-highway-3d"><canvas width="136" height="78"></canvas><b>日落超跑</b><small>竞速 · 3D</small></button>
+          <button data-slug="voxel-smash-3d"><canvas width="136" height="78"></canvas><b>高塔爆破</b><small>物理 · 3D</small></button>
+          <button data-slug="synthesis-lab"><canvas width="136" height="78"></canvas><b>无限炼金</b><small>益智 · 合成</small></button>
+        </div>
+        <div class="gallery-links"><a class="link" href="assets/ai-games/index.html?tab=news" target="_blank" rel="noopener">游戏资讯 ↗</a></div>
+        <button class="postal-launch" data-app="postal"><img src="assets/desktop/star.webp" alt=""><span><strong>星空邮差</strong>驾驶纸飞机，接住从天而降的星星。</span><b>开始 →</b></button>
+        <div class="game-shelf">
+          <div><a class="game-launch number" href="assets/games/2048.html"><i>2048</i>2048<span>↗</span></a><a class="credit" href="https://github.com/gabrielecirulli/2048/tree/478b6ec346e3787f589e4af751378d06ded4cbbc" target="_blank" rel="noopener noreferrer">Gabriele Cirulli · MIT ↗</a></div>
+          <div><a class="game-launch block" href="assets/games/tetris.html"><i>▙</i>方块时间<span>↗</span></a><a class="credit" href="https://github.com/dionyziz/canvas-tetris/tree/4e497d1c858914f0a1f0818698029d1c7dad090b" target="_blank" rel="noopener noreferrer">Dionysis Zindros · MIT ↗</a></div>
+          <div><a class="game-launch tank" href="assets/games/tank-battle/index.html"><i>★</i>坦克大战<span>↗</span></a><a class="credit" href="https://github.com/zhouyongxin168168-afk/tank-battle/tree/9cd701137b8f3887d5b35e5d69a9b69d2d03bf10" target="_blank" rel="noopener noreferrer">Tank Battle · MIT ↗</a></div>
+          <div><a class="game-launch hop" href="assets/games/pixel-hop/index.html"><i>◆</i>像素跳跃<span>↗</span></a><a class="credit" href="https://github.com/stm1978/retro-platformer/tree/9835295888c7cb8afa795ca2a31707a65167c2ea" target="_blank" rel="noopener noreferrer">Pixel Hop Twins · MIT / CC0 ↗</a></div>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="window" id="postal" data-page-anchor data-title="星空邮差" data-icon-name="play" hidden>
+      <div class="pane"><div data-game></div></div>
+    </section>
+    <section class="window" id="spark" data-page-anchor data-title="灵机一闪" hidden>
+      <div class="pane"><div class="section-title"><h2>灵机一闪</h2><small>SPARK.EXE</small></div>
+        <div data-idea><div aria-live="polite"><small class="eyebrow"></small><blockquote></blockquote></div>
+          <div class="actions"><button id="follow-idea" class="action"></button><button class="textlink" data-shuffle>换一个 ↻</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="window" id="services" data-page-anchor data-title="服务与合作" hidden>
+      <div class="pane"><div class="section-title"><h2>服务与合作</h2><button class="link" data-wechat aria-haspopup="dialog">加我微信 ↗</button></div>
+        <p>灵机派在成都做 AI 应用和创作工具，也提供工具配置和工作流搭建服务。</p>
+        <div class="services"><!-- CMS:SERVICES --></div>
+        <button class="link orders-link" data-orders>我的购买 ↗</button>
+      </div>
+    </section>
+    <section class="window" id="music" data-page-anchor data-title="灵机随身听" hidden>
+      <div class="pane">
+        <div class="tape-switch" role="group" aria-label="选择歌单">
+          <button data-side="a" aria-pressed="true">A 面 · 像素电台</button>
+          <button data-side="b" aria-pressed="false">B 面 · 非主流年代</button>
+        </div>
+        <div id="deck">
+          <div class="tape-face">
+            <div class="sticker"><span>Ａ</span><strong id="song-name">成都晚风</strong><small>STEREO</small></div>
+            <div class="spools" aria-hidden="true"><i></i><div></div><i></i></div>
+            <div class="tape-footer"><span>LINGJI  ✦  FM</span><span id="style-name"></span></div>
+          </div>
+          <div class="transport">
+            <button data-prev aria-label="上一首">◀◀</button><button data-toggle>▶ 播放</button><button data-next aria-label="下一首">▶▶</button>
+            <button data-repeat aria-pressed="false">顺序循环</button>
+            <input type="range" min="0" max="100" value="55" aria-label="音量">
+          </div>
+        </div>
+        <div id="retro" hidden>
+          <div id="retro-player"><span>♫</span> 选首歌，回到那年放学后</div>
+          <p class="credits">Apple Music 官方试听，完整播放视地区和订阅而定。<a target="_blank" rel="noopener" hidden>在 Apple Music 打开 ↗</a></p>
+        </div>
+        <div id="tunes" aria-label="曲目"></div>
+        <p class="credits" id="music-status" role="status"></p>
+      </div>
+    </section>
+    <section class="window" id="help" data-page-anchor data-title="桌面指南" data-icon-name="flower" hidden>
+      <div class="pane"><div class="section-title"><h2>桌面指南</h2><small>HELP.TXT</small></div>
+        <p>单击桌面图标打开应用。点左上角的花朵打开菜单，右上角的四格按钮可以收起或恢复窗口。</p>
+        <p>右键点桌面空白处，或点顶部的壁纸按钮，选择自己喜欢的风景。点时间看日历。电脑上可以拖动图标，右键选「整理桌面图标」可复位。</p>
+        <p>拖动窗口右下角调大小，拖动标题栏到屏幕两侧分屏、到顶部最大化。双击标题栏切换最大化。按 Esc 或点 × 关闭当前窗口。点底部任务栏可以最小化或恢复应用，右键点任务按钮可以分屏或关闭窗口。</p>
+        <p>点右上角的音符打开随身听，最小化后音乐会继续播放，关闭窗口即停止。想换换心情，试试摸摸屋顶的白猫。</p>
+        <label class="themes">窗口配色<select data-theme-select aria-label="选择窗口配色"><option value="paper">屋顶晚霞</option><option value="fresh">薄荷清晨</option><option value="tech">海盐蓝</option><option value="graphite">午夜紫</option></select></label>
+        <div class="credits">© 2026 灵机派 · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">渝ICP备2026011149号</a></div>
+      </div>
+    </section>
   </div>
-<dialog id="detail" aria-labelledby="detail-title"><button class="dialog-close" aria-label="关闭详情">×</button><span class="dialog-eyebrow"></span><h2 id="detail-title"></h2><p class="dialog-description"></p><div class="dialog-detail markdown-body"></div><textarea class="prompt-content" readonly aria-label="完整提示词" hidden></textarea><div class="dialog-source" hidden><span></span><a class="origin-link" target="_blank" rel="noopener noreferrer">原仓库 ↗</a><a class="license-link" target="_blank" rel="noopener noreferrer">许可 ↗</a></div><div class="dialog-actions"><a class="dialog-download" download hidden>下载附件 ↓</a><button id="copy-prompt" hidden>复制提示词</button><button id="detailBuy" type="button" data-buy-sku="" disabled hidden>购买暂未开放</button><a class="dialog-action" href="mailto:yuzhilinvip@163.com">联系志林 ↗</a></div><p class="dialog-status" role="status" aria-live="polite"></p></dialog><dialog class="checkout-dialog" id="checkoutDialog" aria-labelledby="checkoutTitle"><button class="dialog-close" type="button" id="checkoutClose" aria-label="关闭支付窗口">×</button><span class="dialog-eyebrow">致凌工作室 · 微信支付</span><h2 id="checkoutTitle">微信扫码购买</h2><p class="checkout-price" id="checkoutPrice"></p><p id="checkoutStatus" role="status" aria-live="polite"></p><div class="checkout-contact" id="checkoutContact" hidden><label for="checkoutPhone">联系电话</label><input id="checkoutPhone" type="tel" autocomplete="tel" maxlength="24" inputmode="tel" placeholder="填写方便联系的手机号"><button id="checkoutSubmit" type="button">确认联系方式并付款</button></div><img class="checkout-qr" id="checkoutQr" alt="本订单微信付款二维码" width="240" height="240" hidden><p class="checkout-order" id="checkoutOrder"></p><div class="dialog-actions"><button type="button" id="checkoutDownload" hidden>下载完整文档</button><button type="button" id="checkoutRefresh" hidden>查询付款状态</button></div><div id="purchaseList" hidden></div><p class="checkout-help" id="checkoutHelp">请使用手机微信扫描电脑上的二维码。手机浏览器可保存二维码后，在微信扫一扫中从相册识别。购买记录保存在当前浏览器；关闭窗口不会取消订单，可从“我的购买”继续查询。请保留订单号，以便售后查询。</p><p class="checkout-help">订单及退款咨询：<a href="mailto:yuzhilinvip@163.com">yuzhilinvip@163.com</a></p></dialog><script id="shop-catalog" type="application/json"><!-- CMS:SHOP --></script><script id="site-data" type="application/json"><!-- CMS:DATA --></script><script src="assets/navigation.js"></script><script src="assets/skin.js"></script><script src="assets/checkout.js"></script><script id="market-config" type="application/json"><!-- CMS:MARKET --></script><script src="assets/hero.js"></script><script src="assets/market.js" defer></script><script defer src="https://zhilin.club/analytics.js" data-website-id="839f8301-213a-4a93-8036-e65c33cfae67" data-domains="zhilin.club"></script></body></html>
+  <div id="start-menu" hidden>
+    <nav class="main-nav" aria-label="应用菜单">
+      <a href="#top" data-icon="about">显示桌面</a>
+      <a href="#cinema" data-icon="cinema">灵机影院</a><a href="#lab" data-icon="lab">灵机实验室</a><a href="#projects" data-icon="projects">作品集</a>
+      <a href="#library" data-icon="library">AI 工具箱</a><a href="#play" data-icon="play">游戏厅</a>
+      <a href="#research" data-icon="research">股票研究 · 观澜</a><a href="#articles" data-icon="articles">创作手记</a>
+      <a href="#about" data-icon="about">关于灵机派</a>
+    </nav>
+    <button data-icon="music" data-app="music">灵机随身听</button>
+    <button data-icon="about" data-wechat aria-haspopup="dialog">加我微信</button>
+    <button data-icon="spark" data-app="spark">灵机一闪</button>
+    <button data-icon="services" data-app="services">服务与合作</button>
+    <button data-icon="wallpaper" data-app="wallpaper">个性化与壁纸</button>
+    <button data-icon="flower" data-app="help">桌面指南</button>
+  </div>
+  <div class="taskbar"><button id="minimize-all" title="显示桌面" aria-label="显示桌面" data-icon="about"></button><div class="tasks"></div>
+    <span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">渝ICP备2026011149号</a>　LINGJIPAI OS &nbsp; v1.2</span>
+  </div>
+</main>
+<noscript>请在浏览器里启用 JavaScript 后使用灵机派像素桌面。</noscript>
+<template id="example-blue-tuanzi">
+  <h3>试想这样一个提醒</h3><blockquote>这周出差，每天早上八点叫我，周五之后就不用了。</blockquote>
+  <p>聊天留在微信里。打开小程序，能看到任务的频率、结束时间，也能随时关掉提醒。</p>
+</template>
+<template id="example-ontology-drama">
+  <h3>分镜练习 · 红伞去了哪里？</h3>
+  <p>女孩撑伞走到屋檐下，推开玻璃门，接着双手捧起咖啡。先在门口补上“收伞，挂在门边”的动作，再检查下一个镜头里她的双手是否空着。</p>
+</template>
+<template id="example-bookmark-manager">
+  <h3>收藏一篇文章后</h3>
+  <p>在网址旁边多留一行，写下准备在哪个任务里试用它。比如“下次改登录页时，把错误提示放到输入框下，看看新用户能否自己纠正”。</p>
+</template>
+<template id="example-comic-production">
+  <h3>四格科普练习</h3>
+  <p>第一格提问，第二格画出常见误解，第三格展示可观察的现象，第四格请读者用自己的话复述。每格只讲一个变化。</p>
+</template>
+<dialog id="wechat" aria-labelledby="wechat-title">
+  <form method="dialog"><button class="dialog-close" aria-label="关闭微信二维码">×</button></form>
+  <span class="dialog-eyebrow">LINGJIPAI / WECHAT</span>
+  <h2 id="wechat-title">加我微信</h2>
+  <img src="assets/desktop/wechat.png" alt="灵机派的微信好友二维码" width="260" height="260">
+  <p>打开微信扫一扫，或保存后从相册识别。</p>
+  <a class="more" href="assets/desktop/wechat.png" download="灵机派微信.png">保存二维码 ↓</a>
+</dialog>
+<dialog id="detail" aria-labelledby="detail-title"><button class="dialog-close" aria-label="关闭详情">×</button><span class="dialog-eyebrow"></span><h2 id="detail-title"></h2><p class="dialog-description"></p><div class="dialog-detail markdown-body"></div><div id="project-example" hidden></div><textarea class="prompt-content" readonly aria-label="完整提示词" hidden></textarea><div class="dialog-source" hidden><span></span><a class="origin-link" target="_blank" rel="noopener noreferrer">查看来源 ↗</a><a class="license-link" target="_blank" rel="noopener noreferrer">许可 ↗</a></div><div class="dialog-actions"><a class="dialog-download" download hidden>下载附件 ↓</a><button id="copy-prompt" hidden>复制提示词</button><button id="detailBuy" type="button" data-buy-sku="" disabled hidden>购买暂未开放</button></div><p class="dialog-status" role="status" aria-live="polite"></p></dialog>
+<dialog class="checkout-dialog" id="checkoutDialog" aria-labelledby="checkoutTitle"><button class="dialog-close" type="button" id="checkoutClose" aria-label="关闭支付窗口">×</button><span class="dialog-eyebrow">致凌工作室 · 微信支付</span><h2 id="checkoutTitle">微信扫码购买</h2><p class="checkout-price" id="checkoutPrice"></p><p id="checkoutStatus" role="status" aria-live="polite"></p><div class="checkout-contact" id="checkoutContact" hidden><label for="checkoutPhone">联系电话</label><input id="checkoutPhone" type="tel" autocomplete="tel" maxlength="24" inputmode="tel" placeholder="填写方便联系的手机号"><button id="checkoutSubmit" type="button">确认联系方式并付款</button></div><img class="checkout-qr" id="checkoutQr" alt="本订单微信付款二维码" width="240" height="240" hidden><p class="checkout-order" id="checkoutOrder"></p><div class="dialog-actions"><button type="button" id="checkoutDownload" hidden>下载完整文档</button><button type="button" id="checkoutRefresh" hidden>查询付款状态</button></div><div id="purchaseList" hidden></div><p class="checkout-help" id="checkoutHelp">请使用手机微信扫描电脑上的二维码。手机浏览器可保存二维码后，在微信扫一扫中从相册识别。购买记录保存在当前浏览器；关闭窗口不会取消订单，可从“我的购买”继续查询。请保留订单号，以便售后查询。</p></dialog>
+<script id="shop-catalog" type="application/json"><!-- CMS:SHOP --></script>
+<script id="site-data" type="application/json"><!-- CMS:DATA --></script>
+<script id="market-config" type="application/json"><!-- CMS:MARKET --></script>
+<script src="assets/navigation.js"></script>
+<script src="assets/skin.js"></script>
+<script src="assets/checkout.js"></script>
+<script src="assets/desktop/postal.js"></script>
+<script src="assets/desktop/scenery.js"></script>
+<script src="assets/desktop/os.js"></script>
+<script src="assets/desktop/music.js"></script>
+<script src="assets/desktop/system.js"></script>
+<script src="assets/desktop/ontology.js"></script>
+<script src="assets/desktop/scenes.js"></script>
+<script src="assets/desktop/backtests.js"></script>
+<script src="assets/desktop/features.js"></script>
+<script src="assets/desktop/guanlan.js"></script>
+<script src="assets/market.js" defer></script>
+</body></html>

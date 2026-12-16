@@ -8,7 +8,7 @@ import {versionStaticAssets} from './asset-versions.mjs';
 export const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const collections={articles:['article'],prompts:['open-prompt','paid-prompt','link-prompt'],skills:['skill','local-skill']};
 const textFields=['title','desc','tag','body','prompt','source','license','price','version','image','url','licenseUrl','attachment','date','sku'];
-const homepageTypes=new Set(['open-prompt','paid-prompt','link-prompt','skill','local-skill','service','product']);
+const publicServices=new Set(['investment-agent-remote','one-on-one','workflow-building']);
 const md=new MarkdownIt({html:false,linkify:false,breaks:true});
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const readJSON=p=>JSON.parse(fs.readFileSync(p,'utf8'));
@@ -108,7 +108,7 @@ const investmentTopicById = {
   'hot-money':'shortTerm', 'limit-up-pullback':'shortTerm',
 };
 function isStockResource(item) {
-  return item.group==='stock'||topicsById[item.id]==='stock'||(item.tags||[]).some(tag=>['stock','投研与选股','综合投研','risk','风险与抗跌','trend','趋势与龙头','short-term','短线与情绪'].includes(tag));
+  return item.group==='stock'||topicsById[item.id]==='stock'||(item.tags||[]).some(tag=>['stock','股票研究','投研与选股','综合投研','risk','风险与抗跌','trend','趋势与龙头','short-term','短线与情绪'].includes(tag));
 }
 function topic(item) {
   if(isStockResource(item)) {
@@ -122,21 +122,62 @@ function categoryLabel(item) {
   const typeLabels={'open-prompt':'开源提示词','paid-prompt':'付费提示词','link-prompt':'提示词资源',skill:'Skill','local-skill':'本地 Skill',product:'项目',service:'服务'};
   return typeLabels[item.type]||item.tag||'资源';
 }
-function card(item,arts) {
-  const kind=item.image?'image':(item.art||'note');
-  const art=item.image?`<img src="${escape(item.image.replace(/^\//,''))}" alt="" loading="lazy">`:(arts[kind]||arts.note||'<div class="paper-art"><span>Build.</span><i></i><i></i></div>');
-  const source=item.url?`<a class="source-link" href="${escape(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="查看 ${escape(item.title)} 的来源">${escape(item.source||'来源')} ↗</a>`:`<span>${escape(item.source||'志林整理')}</span>`;
-  const searchable=[item.title,item.desc,item.tag,item.group,item.source,item.license,...(item.tags||[]),topic(item)[1]].filter(Boolean).join(' ').toLocaleLowerCase('zh-CN');
-  return `<article class="resource-card reveal" data-resource-card data-group="${category(item)}" data-topic="${topic(item)[0]}" data-kind="${escape(kind)}" data-search="${escape(searchable)}"><button type="button" class="resource-main" data-open="${escape(item.id)}"><span class="card-top"><span class="card-type">${escape(categoryLabel(item))}</span><span class="card-price">${escape(item.price||item.license||item.version||'')}</span></span><h3>${escape(item.title)}</h3><p>${escape(item.desc)}</p><span class="card-bottom"><span class="card-source">${escape(item.source||'志林整理')}</span><span class="card-open">查看详情 ↗</span></span><span class="card-art" aria-hidden="true">${art}</span></button><footer>${source}</footer></article>`;
+const arrow = '<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>';
+// Give each general topic one slot before showing the rest in CMS order.
+function libraryOrder(resources) {
+  const first=new Map(), rest=[];
+  for(const item of resources) {
+    const [key]=topic(item);
+    if(first.has(key))rest.push(item);
+    else first.set(key,item);
+  }
+  return [...first.values(),...rest];
 }
-function pathCard(title,count,detail,href,filter='') {
-  const filterAttribute=filter?` data-filter-link="${filter}"`:'';
-  return `<a class="path-card" href="${href}"${filterAttribute}><span class="path-count">${String(count).padStart(2,'0')}</span><span class="path-name">${escape(title)}</span><span class="path-detail">${escape(detail)}</span></a>`;
+function card(item) {
+  const [key,label]=topic(item);
+  const searchable=[item.title,item.desc,item.tag,item.group,item.source,item.license,...(item.tags||[]),label,isStockResource(item)?'股票研究':''].filter(Boolean).join(' ').toLocaleLowerCase('zh-CN');
+  return `<article class="resource-card" data-resource-card data-group="${category(item)}" data-topic="${key}" data-search="${escape(searchable)}">
+    <button type="button" data-open="${escape(item.id)}">
+      <span class="resource-meta"><svg class="icon" aria-hidden="true"><use href="#${category(item)}"/></svg>${escape(categoryLabel(item))}<span>${escape(item.price||label)}</span></span>
+      <h3>${escape(item.title)}</h3><p>${escape(item.desc)}</p>
+      <span class="byline">${escape(item.source||item.tag||'灵机派整理')}${arrow}</span>
+    </button>
+  </article>`;
 }
-function latestRows(items) {
-  const dated=items.filter(item=>/^\d{4}-\d{2}-\d{2}$/.test(item.date||'')).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id)).slice(0,4);
-  if(!dated.length)return '<p class="empty-state">最近更新会显示在这里。</p>';
-  return dated.map(item=>`<button class="latest-row" type="button" data-open="${escape(item.id)}"><span class="latest-date">${escape(item.date.replaceAll('-','.'))}</span><span class="latest-copy"><strong>${escape(item.title)}</strong><span>${escape(item.desc||'')}</span></span><span class="latest-type">${escape(categoryLabel(item))}</span><span class="latest-arrow">↗</span></button>`).join('');
+function works(items) {
+  const projects=[
+    ['blue-tuanzi','whale','AI 助手'],
+    ['ontology-drama','drama','开源 Skill'],
+    ['pixel-hop','pixel','开源游戏'],
+    ['bookmark-manager','bookmarks','开源 Skill']
+  ];
+  const game={title:'像素跳跃',desc:'收集宝石，跃过山谷，体验两关像素平台冒险。'};
+  return projects.map(([id,cover,label])=>{
+    const item=id==='pixel-hop'?game:items.find(entry=>entry.id===id);
+    if(!item)return '';
+    const start=item===game?'<a href="assets/games/pixel-hop/index.html">':`<button type="button" data-open="${id}">`;
+    return `<article class="work">${start}
+      <span class="cover"><img loading="lazy" src="assets/visuals/work-${cover}.webp" alt="" width="764" height="508"></span>
+      <span class="work-title"><strong>${escape(item.title)}</strong><span>${label}</span>${arrow}</span>
+      <span class="work-desc">${escape(item.desc)}</span>
+    ${item===game?'</a>':'</button>'}</article>`;
+  }).join('');
+}
+function notes(items) {
+  return items.sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(item=>
+    `<button class="note-row" type="button" data-open="${item.id}"><span>${escape(item.date?.replaceAll('-','.')||'随笔')}</span>
+      <strong>${escape(item.title)}</strong>${arrow}</button>`).join('');
+}
+function researchRows(items) {
+  return items.map(item=>`<button type="button" class="research-row" data-topic="${escape(topic(item)[0])}" title="${escape(topic(item)[1])}" data-open="${item.id}">
+    <small>${item.attachment?escape(categoryLabel(item)):category(item)==='skill'?'Skill':'提示词'}</small><strong>${escape(item.title.replace(/^A 股研究提示词｜/,''))}</strong>
+    <span>${escape(item.price||(item.attachment?'免费下载':item.prompt?'免费复制':'查看'))}</span>${arrow}</button>`).join('');
+}
+function services(items) {
+  return [...publicServices].map(id=>{
+    const item=items.find(entry=>entry.id===id);
+    return item?`<button type="button" data-open="${id}"><strong>${escape(item.title)}</strong><small>${escape(item.tag)}</small>${arrow}</button>`:'';
+  }).join('');
 }
 function resourceFilters(items) {
   const definitions=[['all','全部'],['prompt','提示词'],['skill','Skills']];
@@ -146,43 +187,10 @@ function resourceFilters(items) {
   }).join('');
 }
 function topicFilters(items) {
-  const entries=Object.values(topics).filter(([value])=>items.some(item=>topic(item)[0]===value));
+  const entries=[...new Map(items.map(topic))];
   return [['all','全部主题'],...entries].map(([value,label])=>`<button class="filter-button topic-button" type="button" data-topic-value="${value}" aria-pressed="${value==='all'}">${label}</button>`).join('');
 }
-function resourcePaths(items) {
-  const prompts=items.filter(item=>collections.prompts.includes(item.type)).length;
-  const skills=items.filter(item=>collections.skills.includes(item.type)).length;
-  const projects=items.filter(item=>item.type==='product').length;
-  const services=items.filter(item=>item.type==='service').length;
-  const definitions=[
-    ['小游戏','3','轻松练习 · 可试玩','#play'],
-    ['提示词',prompts,'从问题到可复用指令','#library','prompt'],
-    ['Skills',skills,'工作流与扩展能力','#library','skill'],
-    ['项目',projects,'正在介绍的产品','#library','project'],
-    ['服务',services,'应用开发与咨询','#library','service'],
-    ['Mac 工具','8','精选软件官方入口','#mac-tools'],
-    ['关于志林','AI','独立 AI 顾问','#about'],
-  ];
-  return definitions.map(([title,count,detail,href,filter])=>pathCard(title,count,detail,href,filter)).join('');
-}
-function projectCards(items) {
-  if(!items.length)return '<p class="empty-state">项目资料整理中。</p>';
-  return items.map(item=>`<article class="project-card"><p class="section-kicker">${escape(item.tag||'PRODUCT')}</p><h3>${escape(item.title)}</h3><p>${escape(item.desc||'')}</p><button class="text-link" type="button" data-open="${escape(item.id)}">查看介绍 <span>↗</span></button>${item.id==='zinhua-miniapp'?'<small class="project-status">小程序介绍与咨询入口；本站没有可直接游玩的版本。</small>':''}</article>`).join('');
-}
-function serviceCards(items) {
-  if(!items.length)return '<p class="empty-state">服务资料整理中。</p>';
-  return items.map(item=>`<article class="service-card"><span class="section-kicker">${escape(item.tag||'SERVICE')}</span><h3>${escape(item.title)}</h3><p>${escape(item.desc||'')}</p><button class="text-link" type="button" data-open="${escape(item.id)}">了解详情 <span>↗</span></button></article>`).join('');
-}
-function featuredPrompts(items) {
-  return ['quant-risk','trend-leader','hot-money','countertrend','limit-up-pullback','v6-lite'].map((id,index)=>({item:items.find(item=>item.id===id),index})).filter(({item})=>item).map(({item,index})=>`<button type="button" class="prompt-cover prompt-cover-${index%3+1}" data-open="${escape(item.id)}"><span class="cover-title">${escape(item.title)}</span><span class="cover-price">${escape(item.price||(item.id==='quant-risk'?'免费下载':item.tag||''))}</span><span class="cover-desc">${escape(item.desc||categoryLabel(item))}</span><span class="circle-arrow" aria-hidden="true">→</span></button>`).join('');
-}
-function featuredSkills(items) {
-  return ['ashare-local'].map((id,index)=>({item:items.find(item=>item.id===id),index})).filter(({item})=>item).map(({item,index})=>`<button type="button" class="skill-highlight" data-open="${escape(item.id)}"><span class="skill-symbol" aria-hidden="true">${['▤','◇','⌘','◉'][index]}<i></i></span><strong>${escape(item.title)}</strong><span>${escape(item.desc||'')}</span><span class="skill-feature-price">${escape(item.price||'')} · 查看详情 →</span></button>`).join('');
-}
-function featuredServices(items) {
-  return ['investment-agent-remote','one-on-one','workflow-building'].map((id,index)=>({item:items.find(item=>item.id===id),index})).filter(({item})=>item).map(({item,index})=>`<article class="service-feature"><button class="service-detail" type="button" data-open="${escape(item.id)}"><span class="service-feature-art service-art-${index+1}" aria-hidden="true"></span><span class="service-feature-copy"><strong>${escape(item.title)}</strong><small>${escape(item.tag||'')}</small><span>${escape(item.desc||'')}</span><span class="circle-arrow" aria-hidden="true">→</span></span></button>${item.sku?`<button class="service-buy" type="button" data-buy-sku="${escape(item.sku)}" disabled>购买暂未开放</button>`:''}</article>`).join('');
-}
-// 首页行情卡片与滚动条的自选列表，后台“站点设置 → 实时行情”可编辑。
+// 股票研究区行情卡片与滚动条的自选列表，后台“站点设置 → 实时行情”可编辑。
 export function loadMarket(root=ROOT) {
   const target=path.join(root,'content/settings/market.json');
   if(!fs.existsSync(target))return {enabled:false,quotes:[]};
@@ -203,18 +211,44 @@ export function loadMarket(root=ROOT) {
 function atomicWrite(target,data) {
   fs.mkdirSync(path.dirname(target),{recursive:true});const tmp=target+'.tmp';fs.writeFileSync(tmp,data);fs.renameSync(tmp,target);
 }
+// Keep author records in the CMS. Publish the studio identity and local section links.
+function publicCopy(original) {
+  const item = {...original};
+  if (item.source === '志林整理') item.source = '灵机派整理';
+  if (item.source === 'zhilinYu') {
+    item.source = '灵机派';
+    item.tag = '灵机派 · 开源 Skill';
+    for (const key of ['url', 'licenseUrl']) {
+      if (item[key]?.startsWith('https://github.com/zhilinYu/')) delete item[key];
+    }
+  }
+  if (item.body) item.body = item.body
+    .replaceAll('https://zhilin.club/#contact', '#services')
+    .replace(/https:\/\/zhilin\.club\/#(articles|services|prompts|skills|library)\b/g, '#$1')
+    .replace('这项工具已在我的本地技能目录中使用；公开分发版本可联系我了解。','目前仅在工作室内部使用。');
+  if (item.id === 'blue-tuanzi') item.detail = item.detail?.replace('\n\n可联系我了解产品与体验方式。', '');
+  return item;
+}
+
 export function buildSite(root=ROOT) {
-  const raw=loadCatalog(root).filter(x=>x.enabled);const arts=readJSON(path.join(root,'templates/art.json'));
-  // Archived sources stay validated; quant-risk is public only with its verified free attachment.
-  const publicRaw=raw.filter(x=>homepageTypes.has(x.type)&&(x.id!=='quant-risk'||(x.type==='open-prompt'&&x.attachment))&&((collections.prompts.includes(x.type)&&x.group==='stock')||(collections.skills.includes(x.type)&&isStockResource(x))||(x.type==='service'&&['investment-agent-remote','one-on-one','workflow-building'].includes(x.id))||(x.type==='product'&&x.id==='blue-tuanzi')));
+  const publicRaw=loadCatalog(root).filter(item=>{
+    if(!item.enabled)return false;
+    if(item.id==='quant-risk')return item.type==='open-prompt'&&item.attachment;
+    if(item.type==='service')return publicServices.has(item.id);
+    if(item.type==='product')return item.id==='blue-tuanzi';
+    return Object.values(collections).some(types=>types.includes(item.type));
+  }).map(publicCopy);
   const items=publicRaw.map(x=>{
     const sku=paymentSku(x);
-    return {...x,...(sku?{sku,price:displayPrice(SHOP_CATALOG[sku].amount)}:{}),detail:x.body??x.detail??'',bodyHtml:md.render(x.body??x.detail??'')};
+    return {...x,...(sku?{sku,price:displayPrice(SHOP_CATALOG[sku].amount)}:{}),bodyHtml:md.render(x.body??x.detail??'')};
   });
   const shop=Object.entries(SHOP_CATALOG).map(([sku,entry])=>({sku,...entry,sellable:items.some(x=>x.sku===sku),title:items.find(x=>x.sku===sku)?.title||entry.name}));
-  const prompts=items.filter(x=>collections.prompts.includes(x.type));const skills=items.filter(x=>collections.skills.includes(x.type));
-  const resources=items.filter(x=>collections.prompts.includes(x.type)||collections.skills.includes(x.type));
-  const promptCount=prompts.length,skillCount=skills.length;
+  const allResources=items.filter(x=>collections.prompts.includes(x.type)||collections.skills.includes(x.type));
+  const resources=libraryOrder(allResources.filter(x=>!isStockResource(x)));
+  const articles=items.filter(x=>x.type==='article');
+  const general=articles.filter(x=>!isStockResource(x));
+  const research=allResources.filter(isStockResource);
+  const promptCount=resources.filter(x=>category(x)==='prompt').length,skillCount=resources.length-promptCount;
   const latestDate=items.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')).map(x=>x.date).sort().at(-1)||'';
   const sections={
     UPDATE_DATE:escape(latestDate.replaceAll('-','.')),
@@ -223,16 +257,19 @@ export function buildSite(root=ROOT) {
     SKILL_COUNT:String(skillCount),
     RESOURCE_FILTERS:resourceFilters(resources),
     TOPIC_FILTERS:topicFilters(resources),
-    RESOURCE_CARDS:resources.map(x=>card(x,arts)).join(''),
-    FEATURED_PROMPTS:featuredPrompts(prompts),
-    FEATURED_SKILLS:featuredSkills(skills),
-    FEATURED_SERVICES:featuredServices(items.filter(x=>x.type==='service')),
+    RESOURCE_CARDS:resources.map(card).join(''),
+    WORKS:works(items),
+    ARTICLES:notes(general),
+    RESEARCH_NOTES:notes(articles.filter(isStockResource)),
+    RESEARCH_PROMPTS:researchRows(research.filter(x=>category(x)==='prompt')),
+    RESEARCH_SKILLS:researchRows(research.filter(x=>category(x)==='skill')),
+    SERVICES:services(items.filter(x=>x.type==='service')),
     MARKET:JSON.stringify(loadMarket(root)).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026'),
     DATA:JSON.stringify(items).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')
   };
   let output=fs.readFileSync(path.join(root,'templates/index.html'),'utf8');
   for(const [key,value] of Object.entries(sections)) {
-    const marker=`<!-- CMS:${key} -->`;if(!output.includes(marker)&&!key.startsWith('FEATURED_')&&key!=='TOPIC_FILTERS'&&key!=='MARKET')throw Error(`模板缺少 ${key}`);output=output.split(marker).join(value);
+    const marker=`<!-- CMS:${key} -->`;if(!output.includes(marker)&&['DATA','PROMPT_COUNT','SKILL_COUNT','RESOURCE_CARDS','RESOURCE_FILTERS'].includes(key))throw Error(`模板缺少 ${key}`);output=output.split(marker).join(value);
   }
   output=output.replace('<!-- CMS:SHOP -->',()=>JSON.stringify(shop).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029'));
   output=versionStaticAssets(output,root,'index.html');

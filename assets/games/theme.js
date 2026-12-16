@@ -2,13 +2,14 @@
   "use strict";
 
   const key = "zhilin-site-theme";
+  const studioKey = "lingjipai-theme";
   const allowed = new Set(["tech", "fresh", "paper", "graphite"]);
   const fromQuery = new URLSearchParams(location.search).get("theme");
   let theme = "graphite";
   try {
-    const saved = localStorage.getItem(key);
+    const saved = localStorage.getItem(studioKey) || localStorage.getItem(key);
     theme = allowed.has(fromQuery) ? fromQuery : (allowed.has(saved) ? saved : "graphite");
-    if (allowed.has(fromQuery)) localStorage.setItem(key, fromQuery);
+    if (allowed.has(fromQuery)) { localStorage.setItem(key, fromQuery); localStorage.setItem(studioKey, fromQuery); }
   } catch (_) {
     theme = allowed.has(fromQuery) ? fromQuery : "graphite";
   }
@@ -23,7 +24,7 @@
       requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("theme-switching")));
     }
     if (save) {
-      try { localStorage.setItem(key, value); } catch (_) { /* URL handoff still works. */ }
+      try { localStorage.setItem(key, value); localStorage.setItem(studioKey, value); } catch (_) { /* URL handoff still works. */ }
     }
     const currentUrl = new URL(location.href);
     if (currentUrl.searchParams.has("theme")) {
@@ -49,6 +50,6 @@
     });
   });
   window.addEventListener("storage", (event) => {
-    if (event.key === key) applyTheme(event.newValue, false);
+    if (event.key === studioKey) applyTheme(event.newValue, false);
   });
 })();

@@ -9,7 +9,7 @@ const project = fileURLToPath(new URL('../', import.meta.url));
 const sandbox = {module:{exports:{}}};
 vm.runInNewContext(fs.readFileSync(path.join(project,'assets/navigation.js'),'utf8'), sandbox);
 const {resolveHash} = sandbox.module.exports;
-const pageAnchors = ['top','hero','library','play','services'];
+const pageAnchors = ['top','hero','cinema','lab','wallpaper','projects','library','play','research','articles','about','services','music'];
 const result = (hash) => JSON.parse(JSON.stringify(resolveHash(hash,pageAnchors)));
 
 test('valid page anchors, including home and the library, remain unchanged',()=>{
@@ -18,33 +18,28 @@ test('valid page anchors, including home and the library, remain unchanged',()=>
   }
 });
 
-test('hidden articles, projects and tools hashes fall back to the resource index',()=>{
-  for(const hash of ['#articles','#workflow-retry-recovery-20261024','#projects','#latest','#mac-tools','#about','#unknown-route']){
+test('unknown hashes fall back to the resource index',()=>{
+  for(const hash of ['#latest','#mac-tools','#unknown-route']){
     assert.deepEqual(result(hash),{type:'fallback',id:'library',hash:'#library',replaceHash:true});
   }
 });
 
-test('homepage navigation keeps prompts, Skills, games and services with the brief introduction',()=>{
+test('homepage navigation matches the available creator sections',()=>{
   const template=fs.readFileSync(path.join(project,'templates/index.html'),'utf8');
-  assert.match(template,/<a href="#library" data-filter-link="prompt">提示词<\/a>/);
-  assert.match(template,/<a href="#library" data-filter-link="skill">Skills<\/a>/);
-  assert.match(template,/<div class="site-shell" id="top" data-page-anchor>/);
-  assert.match(template,/<section class="library-section" id="library" data-page-anchor/);
-  assert.doesNotMatch(template,/id="(?:latest|mac-tools|projects|about|contact)"/);
-  assert.doesNotMatch(template,/href="#(?:latest|mac-tools|projects|about|contact)"/);
-  assert.match(template,/href="#play"/);
-  assert.match(template,/href="#services"/);
+  const nav=template.match(/<nav class="main-nav"[\s\S]*?<\/nav>/)[0];
+  assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(match=>match[1]),['top','cinema','lab','projects','library','play','research','articles','about']);
+  for(const id of pageAnchors)assert.ok(template.includes(`id="${id}" data-page-anchor`));
+  assert.match(template,/id="myPurchases"/);
+  assert.doesNotMatch(template,/mailto:|github\.com\/zhilinYu/i);
   assert.match(template,/assets\/games\/2048\.html/);
   assert.match(template,/assets\/games\/tetris\.html/);
-  assert.doesNotMatch(template,/tab-articles|panel-articles|CMS:ARTICLES|#articles/);
-  assert.match(template,/id="myPurchases"/);
-  const footer=template.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)?.[1]||'';
-  assert.doesNotMatch(footer,/mailto:|github\.com|source-licenses/);
 });
 
-test('homepage keeps the short biography without exposing a full-resume entry',()=>{
+test('homepage uses the studio name and pixel desktop without exposing a full-resume entry',()=>{
   const template=fs.readFileSync(path.join(project,'templates/index.html'),'utf8');
-  assert.match(template,/我是志林，分享 AI 投研提示词、研究工具与使用方法。/);
+  assert.match(template,/<h1>灵机派/);
+  assert.match(template,/class="workspace"/);
+  assert.doesNotMatch(template,/志林|Zhilin Yu|yuzhilinvip/i);
   assert.doesNotMatch(template,/resume\/index\.html|查看完整简历/);
 });
 
@@ -109,9 +104,8 @@ test('standalone games remain reachable and keep their return-home and theme han
   assert.match(theme,/searchParams\.set\("theme", value\)/);
 });
 
-test('prompt and Skill navigation opens the complete library with the requested category',()=>{
+test('resource shortcuts clear search and select the requested category',()=>{
   const listeners = {};
-  const drawer = {open:false};
   const cards = ['prompt','skill','prompt'].map(group=>({dataset:{group,search:''},hidden:false}));
   const filters = ['all','prompt','skill'].map(value=>({dataset:{filterValue:value},setAttribute(name,val){this[name]=val;},addEventListener(){}}));
   const links = ['prompt','skill'].map(value=>({dataset:{filterLink:value},addEventListener(_type,fn){this.click=fn;}}));
@@ -120,7 +114,7 @@ test('prompt and Skill navigation opens the complete library with the requested 
   const location = {href:'https://zhilin.club/',pathname:'/',search:'',hash:''};
   const document={
     documentElement:{dataset:{theme:'tech'}},
-    getElementById(id){return ({'site-data':{textContent:'[]'},'library-drawer':drawer,'result-line':result})[id]||null;},
+    getElementById(id){return ({'site-data':{textContent:'[]'},'result-line':result})[id]||null;},
     querySelector(selector){return selector==='[data-search-input]'?search:null;},
     querySelectorAll(selector){return ({'[data-page-anchor]':[{id:'library'}],'[data-resource-card]':cards,'[data-filter-value]':filters,'[data-filter-link]':links})[selector]||[];},
     addEventListener(){}
@@ -128,14 +122,12 @@ test('prompt and Skill navigation opens the complete library with the requested 
   const context={document,window:{ZhilinNavigation:{resolveHash}},location,history:{replaceState(){}},URL,URLSearchParams,localStorage:{getItem(){return null;}},matchMedia:()=>({matches:true}),addEventListener(type,fn){(listeners[type] ||= []).push(fn);}};
   vm.runInNewContext(fs.readFileSync(path.join(project,'assets/skin.js'),'utf8'),context);
   links[0].click();
-  assert.equal(drawer.open,true);assert.equal(search.value,'');
+  assert.equal(search.value,'');
   assert.deepEqual(cards.map(card=>card.hidden),[false,true,false]);
   assert.equal(filters[1]['aria-pressed'],'true');assert.equal(result.textContent,'显示 2 项');
-  drawer.open=false;links[1].click();
-  assert.equal(drawer.open,true);assert.deepEqual(cards.map(card=>card.hidden),[true,false,true]);
+  links[1].click();
+  assert.deepEqual(cards.map(card=>card.hidden),[true,false,true]);
   assert.equal(filters[2]['aria-pressed'],'true');assert.equal(result.textContent,'显示 1 项');
-  drawer.open=false;location.hash='#library';listeners.hashchange.forEach(fn=>fn());
-  assert.equal(drawer.open,true,'direct navigation or browser history also opens the index');
 });
 
 test('resource topic and search filters combine, while navigation clears the previous topic',()=>{
@@ -150,7 +142,7 @@ test('resource topic and search filters combine, while navigation clears the pre
   const link=makeButton('filterLink','skill');
   const search={value:'',addEventListener(_type,fn){this.input=fn;}};
   const result={textContent:''};
-  const document={documentElement:{dataset:{theme:'graphite'}},getElementById(id){return ({'site-data':{textContent:'[]'},'library-drawer':{open:false},'result-line':result})[id]||null;},querySelector(selector){return selector==='[data-search-input]'?search:null;},querySelectorAll(selector){return ({'[data-page-anchor]':[{id:'library'}],'[data-resource-card]':cards,'[data-filter-value]':filters,'[data-topic-value]':topics,'[data-filter-link]':[link]})[selector]||[];},addEventListener(){}};
+  const document={documentElement:{dataset:{theme:'graphite'}},getElementById(id){return ({'site-data':{textContent:'[]'},'result-line':result})[id]||null;},querySelector(selector){return selector==='[data-search-input]'?search:null;},querySelectorAll(selector){return ({'[data-page-anchor]':[{id:'library'}],'[data-resource-card]':cards,'[data-filter-value]':filters,'[data-topic-value]':topics,'[data-filter-link]':[link]})[selector]||[];},addEventListener(){}};
   const location={href:'https://zhilin.club/',pathname:'/',search:'',hash:''};
   vm.runInNewContext(fs.readFileSync(path.join(project,'assets/skin.js'),'utf8'),{document,window:{ZhilinNavigation:{resolveHash}},location,history:{replaceState(){}},URL,URLSearchParams,localStorage:{getItem(){return null;}},matchMedia:()=>({matches:true}),addEventListener(){}});
   filters[1].click(); topics[1].click();
@@ -161,12 +153,12 @@ test('resource topic and search filters combine, while navigation clears the pre
   assert.deepEqual(cards.map(card=>card.hidden),[true,true,false]);
 });
 
-test('new visitors start in graphite while a saved choice is preserved',()=>{
+test('new visitors start in paper while a saved choice is preserved',()=>{
   const template=fs.readFileSync(path.join(project,'templates/index.html'),'utf8');
-  assert.match(template,/<html lang="zh-CN" data-theme="graphite">/);
+  assert.match(template,/<html lang="zh-CN" data-theme="paper">/);
   const bootstrap=template.match(/<script>([\s\S]*?)<\/script>/)[1];
-  for(const [saved,expected] of [[null,'graphite'],['paper','paper']]){
-    const document={documentElement:{dataset:{theme:'graphite'}}};
+  for(const [saved,expected] of [[null,'paper'],['graphite','graphite']]){
+    const document={documentElement:{dataset:{theme:'paper'}}};
     vm.runInNewContext(bootstrap,{document,location:{search:''},URLSearchParams,localStorage:{getItem(){return saved;}}});
     assert.equal(document.documentElement.dataset.theme,expected);
   }

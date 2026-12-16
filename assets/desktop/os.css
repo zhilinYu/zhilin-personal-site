@@ -1,0 +1,84 @@
+body{--fg:#272143;--box:#fffaf1;--accent:#6248cc;--copy:#473f64;--muted:#675d7f;--soft:#f2edff;--rule:#c1b6dc;--pill:4px;--inset:3px;color:var(--fg);background:#a093ef;font-family:var(--mono),"PingFang SC",monospace}
+.workspace{height:100dvh;position:relative;overflow:hidden;background:url(desk.webp) 73% center/cover}
+.workspace:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,#fac1ff44,transparent 68%);animation:light 7s linear infinite alternate}
+@keyframes light{to{opacity:.02}}
+header,.menus,.rightbar,#start,.music,.titlebar,.wc,.apps-row,.footnote,.tasks,.taskbar,.tasks button,#start-menu button{display:flex;align-items:center}
+header,.taskbar{position:absolute;left:0;right:0;padding:0 22px;height:45px;z-index:10001;background:#f8f3ffef;font-weight:600;backdrop-filter:blur(10px);font-size:14px}
+header{border-bottom:2px solid var(--fg);top:0;gap:32px}
+.pixel{width:25px;height:25px}
+#start{font:bold 19px var(--mono);letter-spacing:-.065em;gap:10px}
+#start svg{width:29px;height:29px}.menus{gap:25px}.rightbar{margin-left:auto;gap:21px}.music{gap:9px}.music>b .i{width:14px}
+header button:hover,.gallery:hover{color:var(--accent)}
+#start-menu{position:absolute;z-index:10002;top:44px;left:15px;width:230px;background:var(--box);padding:10px;border:2px solid;box-shadow:4px 5px;max-height:80dvh;overflow:auto}
+#start-menu button{width:100%;gap:14px;padding:8px;font-size:15px}
+#start-menu button:hover{background:#d8ceff}
+#show-all{border-top:1px solid var(--rule);margin-top:6px}
+.desktop{position:absolute;top:76px;bottom:66px;left:22px;display:flex;flex-flow:column wrap;align-content:start;gap:clamp(8px,2vh,23px) 3px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;width:95px;padding:5px 0;border-radius:7px;border:1px solid transparent}
+.app .pixel{width:clamp(46px,6.3vh,66px);height:clamp(46px,6.3vh,66px);filter:drop-shadow(2px 3px #1a143855)}
+.app span{font-size:14px;color:white;text-shadow:0 1px 3px #27154e,0 1px 8px #27154e;font-weight:600}
+.app:hover,.app:focus-visible{border-color:#ffffff66;background:#e8d7ff40}
+.taskbar{bottom:0;border-top:2px solid;gap:15px;height:49px}
+.taskbar>span{margin-left:auto;white-space:nowrap;font-size:12px;letter-spacing:.05em}
+.tasks{gap:9px;overflow:auto;scrollbar-width:none}
+.tasks button{gap:8px;padding:4px 12px;background:#fffcf8;border:2px solid;border-radius:4px;white-space:nowrap;font-size:13px}
+.tasks button.chosen{background:#b4a6f4;box-shadow:inset 2px 2px #7869b7}
+.tasks .pixel{width:21px;height:21px}
+.window{position:absolute;display:flex;flex-direction:column;min-width:280px;width:min(592px,76vw);height:min(560px,100dvh - 135px);max-height:calc(100dvh - 110px);background:var(--box);border:3px solid var(--fg);border-radius:10px;box-shadow:6px 7px 0 #281944bf,0 25px 45px #21104d24;overflow:hidden}
+.window.about{width:min(684px,75vw);height:auto}.window.help{height:auto}
+.window.maxed{width:calc(100vw - 20px);left:8px!important;top:51px!important;height:calc(100dvh - 111px)}
+.titlebar{height:44px;flex-shrink:0;background:#c0bbd7;border-bottom:3px solid var(--fg);padding:0 10px 0 13px;gap:10px;cursor:move;touch-action:none;user-select:none}
+.active .titlebar{background:#b9a6ff}.titlebar b{font-size:15px}
+.wc{margin-left:auto;gap:7px}.wc button{font:bold 18px/19px var(--mono);width:24px;height:24px;text-align:center;background:#fff9ed;border:2px solid var(--fg);border-radius:4px;box-shadow:1px 1px}
+.wc button:hover{background:#c1f9d4}.wc .close{background:#ff928c}
+.pane{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;scrollbar-color:#b9a6ff #efeaff}
+.back{padding:8px 22px;border-bottom:1px solid var(--rule);font-size:14px}
+.pane .reading{padding:20px 28px 28px;max-width:740px;margin:auto}
+.window .action,.apps-row button{box-shadow:3px 3px var(--fg);border:2px solid var(--fg);border-radius:5px}
+.about .pane{display:flex;flex-direction:column}
+.welcome{padding:44px 37px 38px;display:grid;align-items:center;grid-template-columns:35% 1fr;gap:36px;margin:auto;max-width:730px}
+.portrait{position:relative;border:3px solid;padding:5px;box-shadow:4px 4px var(--fg);background:white;border-radius:6px}
+.portrait img{image-rendering:pixelated}
+.portrait span{position:absolute;top:-23px;right:-18px;font-size:44px;color:#ffcf47;-webkit-text-stroke:2px var(--fg)}
+.hello{color:#7048ce;letter-spacing:.08em;font-weight:700;font-size:14px}
+.welcome h1{font:bold clamp(34px,3.7vw,46px)/1.35 "PingFang SC",sans-serif;margin:3px 0 6px;letter-spacing:-.045em;-webkit-text-stroke:1px}
+.welcome h1 span{color:#7451ea;animation:blink 1s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.08}}
+.welcome b{font-size:17px}.welcome p{font-size:15px;line-height:1.8;margin:14px 0 24px;color:var(--copy)}
+.apps-row{gap:12px;flex-wrap:wrap}.welcome .textlink{margin:12px 10px 0 0;font-size:13px;grid-column:1/-1}
+.apps-row button{padding:11px 18px;font:bold 14px/1.25 "PingFang SC",sans-serif;display:inline-flex;align-items:center;gap:12px}
+.apps-row button:first-child{background:#9cf3ce}.apps-row button+button{background:#e5daff}
+.apps-row button:active,.wc button:active,.window .action:active{transform:translate(2px,2px);box-shadow:none}
+.footnote{padding:9px 17px;font-size:12px;justify-content:space-between;border-top:2px solid;background:#eee7ff;letter-spacing:.04em}
+.footnote i{display:inline-block;border-radius:50%;width:10px;height:10px;background:#64e4a3;border:1.5px solid;vertical-align:middle;margin-right:3px}
+@media(max-width:960px){.menus{gap:14px}.menus button:first-child{display:none}.welcome{gap:24px;padding:32px 26px}.workspace{background-position:70%}.music span{display:none}}
+@media(max-width:720px){
+ header,.taskbar{padding:0 12px;gap:9px}
+ #start{font-size:17px;gap:5px}.menus,.taskbar>span,.tasks button span,.max{display:none}.rightbar{gap:11px}
+ .desktop{inset:60px 12px auto;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:8px 0}
+ .app{gap:1px}.app .pixel{width:43px;height:43px}.app span{font-size:13px}
+ .window,.window.about{left:4%!important;width:91%;top:12%!important;height:min(70dvh,590px);max-height:calc(88dvh - 64px)}
+ .window.about{top:235px!important;height:auto;max-height:calc(100dvh - 306px)}
+ .window.maxed,.window.about.maxed{top:52px!important;left:2%!important;width:95%;height:calc(100dvh - 112px);max-height:calc(100dvh - 112px)}
+ .titlebar{height:37px;cursor:default}
+ .welcome{padding:23px 18px;grid-template-columns:85px 1fr;gap:16px}
+ .welcome>div:nth-child(2){display:contents}
+ .portrait{grid-row:1/4;padding:3px;border-width:2px}.portrait span{font-size:26px;top:-14px;right:-13px;-webkit-text-stroke:1px var(--fg)}
+ .hello{font-size:11px}.welcome h1{font-size:clamp(25px,7vw,34px);margin:-13px 0}.welcome b{font-size:13px}
+ .welcome p,.apps-row{grid-column:1/-1}.welcome p{font-size:14px;margin:2px 0 0}
+ .apps-row button{font-size:13px;padding:10px 14px}.taskbar{gap:9px}.tasks{gap:7px}.tasks button{padding:4px 6px}
+ .footnote{font-size:10px}.pane .reading{padding:18px}.workspace{background-position:73% center}
+}
+@media(max-height:600px){.desktop{top:52px}.app .pixel{width:34px;height:34px}.window.about{top:20%!important;max-height:calc(78dvh - 55px)}}
+@media(max-width:720px){.workspace{background-position:87% bottom}.window.about:not(.maxed){top:222px!important}.welcome{padding:18px 16px}.footnote{padding-block:6px}}
+@media(max-height:600px){.window.about:not(.maxed){top:20%!important}.window .welcome{padding:14px}.window .welcome p{margin-block:8px}}
+@media(max-width:350px){.desktop{inset:51px 4px auto}.app{width:83px}.app .pixel{width:37px;height:37px}.window.about:not(.maxed){top:202px!important;max-height:calc(100dvh - 268px)}.apps-row button{padding:8px}.welcome{grid-template-columns:68px 1fr;gap:12px}.rightbar{gap:6px}.music b{display:none}.welcome h1{margin:-8px 0}}
+@media(max-width:720px) and (min-height:760px){.workspace{background-size:auto max(116dvh,980px);background-position:84% top}}
+@media(max-width:720px) and (max-height:759px){.workspace{background-size:auto max(116dvh,57vw);background-position:84% top}}
+@media(min-width:721px) and (max-aspect-ratio:1/1){.workspace{background-position:78% center}}
+#rooftop{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:none;z-index:2}
+#rooftop span:not(:empty){position:absolute;width:174px;bottom:100%;left:50%;transform:translateX(-50%);padding:10px 14px;background:#fffaf1;border:2px solid var(--fg);font:bold 14px/1.5 "PingFang SC",sans-serif;box-shadow:3px 3px var(--fg);border-radius:8px;pointer-events:none}
+#rooftop span:not(:empty):after{content:"";position:absolute;width:10px;height:10px;left:47%;bottom:-8px;background:#fffaf1;transform:rotate(45deg);border-bottom:2px solid;border-right:2px solid}
+@media(max-width:720px){#rooftop span:not(:empty){bottom:auto;top:10%;width:153px;left:18%}#rooftop span:not(:empty):after{display:none}}
+@media(max-height:590px) and (max-width:720px){.workspace{background-size:auto max(116dvh,57vw);background-position:84% 0}}
+#rooftop:has(span:not(:empty)){z-index:9999}

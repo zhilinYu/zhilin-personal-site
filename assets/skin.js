@@ -4,71 +4,41 @@
   const contentNode = document.getElementById("site-data");
   const content = JSON.parse(contentNode?.textContent || "[]");
   const catalog = new Map(content.map((item) => [item.id, item]));
-  const pageAnchorIds = [...document.querySelectorAll("[data-page-anchor]")].map((anchor) => anchor.id).filter(Boolean);
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const menu = document.getElementById("main-nav");
-  const menuButton = document.querySelector(".menu-toggle");
-  function setMenu(open) {
-    if (!menu || !menuButton) return;
-    menu.classList.toggle("is-open", open);
-    menuButton.setAttribute("aria-expanded", String(open));
-    const label = menuButton.querySelector("span");
-    if (label) label.textContent = open ? "−" : "＋";
-  }
-  menuButton?.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
-  menu?.querySelectorAll("a[href^='#']").forEach((link) => link.addEventListener("click", () => setMenu(false)));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menu?.classList.contains("is-open")) {
-      setMenu(false);
-      menuButton?.focus();
-    }
-  });
-  document.addEventListener("click", (event) => {
-    if (menu?.classList.contains("is-open") && !menu.contains(event.target) && !menuButton?.contains(event.target)) setMenu(false);
-  });
-
-  function normalizeHash(hash, scroll = true) {
-    const route = window.ZhilinNavigation.resolveHash(hash, pageAnchorIds);
-    if (route.replaceHash) history.replaceState(null, "", route.hash);
-    if (scroll && route.type === "fallback") {
-      document.getElementById(route.id)?.scrollIntoView({ block: "start", behavior: "instant" });
-    }
-  }
-  normalizeHash(location.hash, Boolean(location.hash));
-  addEventListener("hashchange", () => normalizeHash(location.hash));
-
-  const libraryDrawer = document.getElementById("library-drawer");
-  if (libraryDrawer && location.hash === "#library") {
-    libraryDrawer.open = true;
-    document.getElementById("library")?.scrollIntoView?.({ block: "start", behavior: "instant" });
-  }
-  addEventListener("hashchange", () => {
-    if (libraryDrawer && location.hash === "#library") libraryDrawer.open = true;
-  });
   const filterControls = document.getElementById("library-controls");
   const cards = [...document.querySelectorAll("[data-resource-card]")];
   const search = document.querySelector("[data-search-input]");
   const result = document.getElementById("result-line");
   const filterButtons = [...document.querySelectorAll("[data-filter-value]")];
   const topicButtons = [...document.querySelectorAll("[data-topic-value]")];
+  const expand = document.getElementById("load-more");
+  const empty = document.getElementById("no-results");
+  const previewSize = 6;
+  let expanded = false;
   let selectedGroup = "all";
   let selectedTopic = "all";
   function resetTopic() {
     selectedTopic = "all";
     topicButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.topicValue === "all")));
   }
-  function applyFilter() {
+  function applyFilter(showAll = false) {
+    expanded = showAll;
     const query = (search?.value || "").trim().toLocaleLowerCase("zh-CN");
-    let visible = 0;
+    let total = 0;
     cards.forEach((card) => {
       const matchesGroup = selectedGroup === "all" || card.dataset.group === selectedGroup;
       const matchesTopic = selectedTopic === "all" || card.dataset.topic === selectedTopic;
       const matchesSearch = !query || (card.dataset.search || "").includes(query);
-      card.hidden = !(matchesGroup && matchesTopic && matchesSearch);
-      if (!card.hidden) visible += 1;
+      const matched = matchesGroup && matchesTopic && matchesSearch;
+      card.hidden = !matched || (!expanded && total >= previewSize);
+      if (matched) total += 1;
     });
-    if (result) result.textContent = `显示 ${visible} 项`;
+    if (result) result.textContent = !expanded && total > previewSize ? `共 ${total} 项，显示前 ${previewSize} 项` : `显示 ${total} 项`;
+    if (empty) empty.hidden = total !== 0;
+    if (expand) {
+      expand.hidden = total <= previewSize;
+      expand.setAttribute("aria-expanded",String(expanded));
+      expand.textContent = expanded ? "收起资源 ↑" : `展开全部 ${total} 项 ↓`;
+    }
   }
   filterButtons.forEach((button) => button.addEventListener("click", () => {
     selectedGroup = button.dataset.filterValue || "all";
@@ -81,9 +51,15 @@
     topicButtons.forEach((candidate) => candidate.setAttribute("aria-pressed", String(candidate === button)));
     applyFilter();
   }));
-  search?.addEventListener("input", applyFilter);
+  search?.addEventListener("input", () => applyFilter());
+  expand?.addEventListener("click", () => {
+    applyFilter(!expanded);
+    if (expanded) {
+      const visible = cards.filter(card => !card.hidden);
+      visible[previewSize]?.querySelector("button").focus({preventScroll:true});
+    } else document.querySelector("#library .pane")?.scrollTo({top: 0});
+  });
   document.querySelectorAll("[data-filter-link]").forEach((link) => link.addEventListener("click", () => {
-    if (libraryDrawer) libraryDrawer.open = true;
     selectedGroup = link.dataset.filterLink || "all";
     resetTopic();
     if (search) search.value = "";
@@ -92,14 +68,28 @@
   }));
   applyFilter();
   const allowedThemes = new Set(["tech", "fresh", "paper", "graphite"]);
-  const themeKey = "zhilin-site-theme";
+  const themeKey = "lingjipai-theme";
+  // Import the pre-redesign preference once unless a game specified a theme.
+  try {
+    const previous = localStorage.getItem("zhilin-site-theme");
+    if (!localStorage.getItem(themeKey) && allowedThemes.has(previous) && !new URLSearchParams(location.search).has("theme")) {
+      document.documentElement.dataset.theme = previous;
+      localStorage.setItem(themeKey, previous);
+    }
+  } catch { /* File previews can run without storage. */ }
+  const games = document.querySelectorAll('a[href^="assets/games/"]');
   function applyTheme(value, persist = true) {
-    const theme = allowedThemes.has(value) ? value : "graphite";
-    const themeColors = { tech: "#080e15", fresh: "#f2f8f4", paper: "#f6f0e5", graphite: "#15181c" };
+    const theme = allowedThemes.has(value) ? value : "paper";
+    const themeColors = { tech: "#dceaff", fresh: "#d9fae6", paper: "#efeaff", graphite: "#2c2447" };
     document.documentElement.dataset.theme = theme;
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     if (themeColorMeta) themeColorMeta.content = themeColors[theme];
     document.querySelectorAll("[data-theme-select]").forEach((select) => { select.value = theme; });
+    games.forEach((link) => {
+      const target = new URL(link.href);
+      target.searchParams.set("theme", theme);
+      link.href = target.href;
+    });
     if (persist) {
       try { localStorage.setItem(themeKey, theme); } catch { /* Keep the selected theme for this page. */ }
     }
@@ -115,22 +105,40 @@
   addEventListener("storage", (event) => {
     if (event.key === themeKey && allowedThemes.has(event.newValue)) applyTheme(event.newValue, false);
   });
-  applyTheme(document.documentElement.dataset.theme || "graphite", false);
+  applyTheme(document.documentElement.dataset.theme || "paper", false);
   window.ZhilinTheme = { set: applyTheme, get: () => document.documentElement.dataset.theme };
 
   const dialog = document.getElementById("detail");
   const copyButton = document.getElementById("copy-prompt");
   let opener = null;
-  document.querySelectorAll("[data-open]").forEach((button) => button.addEventListener("click", () => {
-    const item = catalog.get(button.dataset.open);
+  function openItem(id, button) {
+    const item = catalog.get(id);
     if (!item) return;
     opener = button;
     dialog.querySelector(".dialog-eyebrow").textContent = item.tag || item.type || "";
     dialog.querySelector("#detail-title").textContent = item.title + (item.price ? ` · ${item.price}` : "");
-    dialog.querySelector(".dialog-description").textContent = item.desc || "";
+    dialog.querySelector(".dialog-description").textContent = item.desc === item.body ? "" : item.desc || "";
     const detail = dialog.querySelector(".dialog-detail");
-    if (item.bodyHtml) detail.innerHTML = item.bodyHtml;
+    if (item.body === item.desc) detail.textContent = "";
+    else if (item.bodyHtml) detail.innerHTML = item.bodyHtml;
     else detail.textContent = item.detail || "";
+    detail.querySelectorAll('img[src^="/assets/"]').forEach(image => {
+      image.src = image.getAttribute("src").slice(1);
+    });
+    detail.querySelectorAll("a").forEach(link => {
+      if (link.getAttribute("href")?.startsWith("#")) return;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+    dialog.setAttribute("data-type", item.type);
+    dialog.dataset.item = item.id;
+    const example = document.getElementById("project-example");
+    if (example) {
+      const panel = document.getElementById("example-" + item.id);
+      example.textContent = "";
+      if (panel?.content) example.append(panel.content.cloneNode(true));
+      example.hidden = !panel?.content;
+    }
 
     const promptBox = dialog.querySelector(".prompt-content");
     const download = dialog.querySelector(".dialog-download");
@@ -142,17 +150,13 @@
     copyButton.hidden = !item.prompt;
 
     const source = dialog.querySelector(".dialog-source");
-    source.hidden = !item.url;
-    source.querySelector("span").textContent = [item.source, item.license, item.stars ? `★ ${item.stars.toLocaleString()}` : ""].filter(Boolean).join(" · ");
+    source.hidden = !item.url && !item.license;
+    source.querySelector("span").textContent = [item.source, item.license].filter(Boolean).join(" · ");
+    source.querySelector(".origin-link").hidden = !item.url;
     source.querySelector(".origin-link").href = item.url || "#";
     const license = source.querySelector(".license-link");
     license.href = item.licenseUrl || "#";
     license.hidden = !item.licenseUrl;
-
-    const action = dialog.querySelector(".dialog-action");
-    action.hidden = !!item.sku || ["skill", "link-prompt"].includes(item.type);
-    action.textContent = item.type === "product" ? "咨询体验 ↗" : item.type === "service" ? "聊聊这个需求 ↗" : "联系志林 ↗";
-    action.href = `mailto:yuzhilinvip@163.com?subject=${encodeURIComponent(`咨询：${item.title}`)}`;
 
     const buy = dialog.querySelector("#detailBuy");
     buy.hidden = !item.sku;
@@ -161,7 +165,12 @@
     buy.textContent = buy.disabled ? "购买暂未开放" : "微信扫码购买";
     dialog.querySelector(".dialog-status").textContent = "";
     dialog.showModal();
-  }));
+    dialog.scrollTop = 0;
+  }
+  document.querySelectorAll("[data-open]").forEach(button => {
+    button.addEventListener("click", () => openItem(button.dataset.open, button));
+  });
+  window.LingjiCatalog = {openItem, items: content};
   dialog?.querySelector(".dialog-close")?.addEventListener("click", () => dialog.close());
   dialog?.addEventListener("click", (event) => {
     if (event.target !== dialog) return;
@@ -169,7 +178,7 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
   dialog?.addEventListener("close", () => {
-    if (opener?.isConnected && !opener.hidden) opener.focus({ preventScroll: true });
+    if (!dialog.open && opener?.isConnected && !opener.hidden && opener.getClientRects().length) opener.focus({ preventScroll: true });
   });
   copyButton?.addEventListener("click", async () => {
     const status = dialog.querySelector(".dialog-status");
@@ -183,18 +192,6 @@
       status.textContent = "已选中全文，可按复制快捷键复制";
     }
   });
-
-  const revealItems = document.querySelectorAll(".reveal");
-  if (reduced || !("IntersectionObserver" in window)) {
-    revealItems.forEach((element) => element.classList.add("is-visible"));
-  } else {
-    const observer = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
-      if (!isIntersecting) return;
-      target.classList.add("is-visible");
-      observer.unobserve(target);
-    }), { threshold: 0.08, rootMargin: "0px 0px -15px 0px" });
-    revealItems.forEach((element) => observer.observe(element));
-  }
 
   if (filterControls) filterControls.setAttribute("aria-label", "筛选和搜索资源");
 })();

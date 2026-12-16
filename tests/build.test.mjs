@@ -18,11 +18,11 @@ function fixture(t, item = {}) {
   fs.writeFileSync(path.join(root,'templates/index.html'), '<html><!-- CMS:UPDATE_DATE --><!-- CMS:RESOURCE_COUNT --><!-- CMS:PROMPT_COUNT --><!-- CMS:SKILL_COUNT --><!-- CMS:PATHS --><!-- CMS:LATEST --><!-- CMS:RESOURCE_FILTERS --><!-- CMS:RESOURCE_CARDS --><!-- CMS:PROJECTS --><!-- CMS:SERVICES --><script id="site-data" type="application/json"><!-- CMS:DATA --></script><script id="shop-catalog" type="application/json"><!-- CMS:SHOP --></script></html>');
   fs.writeFileSync(path.join(root,'templates/fixed-catalog.json'),'[]');
   fs.writeFileSync(path.join(root,'templates/art.json'),'{}');
-  fs.writeFileSync(path.join(root,'content/articles/archived.json'),JSON.stringify({id:'archived-article',title:'仅归档文章标题',desc:'仅用于验证文章源文件保留',tag:'文章',type:'article',body:'# 归档正文\n\n不进入前台数据',enabled:true,order:0}));
-  fs.writeFileSync(path.join(root,'content/prompts/example.json'),JSON.stringify({id:'example',title:'原标题',desc:'摘要',tag:'提示词',type:'open-prompt',group:'stock',body:'# 正文标题\n\n内容',prompt:'示例提示词',enabled:true,order:1,...item}));
+  fs.writeFileSync(path.join(root,'content/articles/archived.json'),JSON.stringify({id:'archived-article',title:'仅归档文章标题',desc:'仅用于验证文章源文件保留',tag:'文章',type:'article',body:'# 归档正文\n\n不进入前台数据',enabled:false,order:0}));
+  fs.writeFileSync(path.join(root,'content/prompts/example.json'),JSON.stringify({id:'example',title:'原标题',desc:'摘要',tag:'提示词',type:'open-prompt',group:'community',body:'# 正文标题\n\n内容',prompt:'示例提示词',enabled:true,order:1,...item}));
   return root;
 }
-test('文章源文件保留，但不进入首页、前台 site-data 或公开内容盘点',async t=>{
+test('未开启展示的文章保留源文件，不进入首页、前台 site-data 或公开内容盘点',async t=>{
   const {buildSite,loadCatalog}=await builder();const root=fixture(t);const result=buildSite(root);
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
   const data=JSON.parse(html.match(/<script id="site-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);

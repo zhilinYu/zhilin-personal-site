@@ -1,0 +1,22 @@
+灵机影院 · 星空放映室
+
+以下三部影片由欧洲南方天文台（ESO）提供，按 CC BY 4.0 使用。
+原片经 H.264 转码以供浏览器播放，海报取自片中静帧。中文片名和导赏由灵机派编写。
+
+01 帕拉纳尔之夜 · Paranal time-lapse
+ESO/S. Guisard (www.eso.org/~sguisard)
+https://www.eso.org/public/videos/paranaltimelapse/
+https://cdn.eso.org/videos/hd_and_apple/paranaltimelapse.m4v
+
+02 飞往七颗行星 · A trip to TRAPPIST-1 and its seven planets
+ESO/L. Calçada/spaceengine.org
+https://www.eso.org/public/videos/eso1706e/
+https://cdn.eso.org/videos/hd_and_apple/eso1706e.m4v
+
+03 坠入黑洞 · Simulation of a Supermassive Black Hole
+Jordy Davelaar et al./Radboud University/BlackHoleCam
+https://www.eso.org/public/videos/eso1907d/
+https://cdn.eso.org/videos/hd_and_apple/eso1907d.m4v
+
+https://www.eso.org/public/copyright/
+https://creativecommons.org/licenses/by/4.0/
