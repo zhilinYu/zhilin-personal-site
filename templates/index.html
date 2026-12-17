@@ -307,27 +307,26 @@
     <section class="window" id="music" data-page-anchor data-title="灵机随身听" hidden>
       <div class="pane">
         <div class="tape-switch" role="group" aria-label="选择歌单">
-          <button data-side="a" aria-pressed="true">A 面 · 像素电台</button>
-          <button data-side="b" aria-pressed="false">B 面 · 非主流年代</button>
+          <button data-side="a" aria-pressed="false">A 面 · 像素电台</button>
+          <button data-side="b" aria-pressed="true">B 面 · 复古夜曲</button>
         </div>
-        <div id="deck">
+        <div id="deck" data-tape="b">
           <div class="tape-face">
-            <div class="sticker"><span>Ａ</span><strong id="song-name">成都晚风</strong><small>STEREO</small></div>
+            <div class="sticker"><span>Ｂ</span><strong id="song-name">那年一起跳舞</strong><small>STEREO</small></div>
             <div class="spools" aria-hidden="true"><i></i><div></div><i></i></div>
             <div class="tape-footer"><span>LINGJI  ✦  FM</span><span id="style-name"></span></div>
           </div>
+          <audio id="mixtape" preload="none"></audio>
+          <div id="tape-timeline"><span id="elapsed">0:00</span><input id="tape-seek" type="range" aria-label="播放进度" min="0" value="0" step="0.1" disabled><span id="duration"></span></div>
           <div class="transport">
             <button data-prev aria-label="上一首">◀◀</button><button data-toggle>▶ 播放</button><button data-next aria-label="下一首">▶▶</button>
             <button data-repeat aria-pressed="false">顺序循环</button>
-            <input type="range" min="0" max="100" value="55" aria-label="音量">
+            <label class="tape-volume"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><input type="range" min="0" max="100" value="55" aria-label="音量"></label>
           </div>
         </div>
-        <div id="retro" hidden>
-          <div id="retro-player"><span>♫</span> 选首歌，回到那年放学后</div>
-          <p class="credits">Apple Music 官方播放器。登录并具备播放权限后可在此收听完整歌曲；未登录通常只能试听 30 秒。离线收听请使用 Apple Music 官方 App。<a target="_blank" rel="noopener" hidden>在 Apple Music 打开 ↗</a></p>
-        </div>
-        <div id="tunes" aria-label="曲目"></div>
+        <p id="tape-credit"><span>Holizna · <span id="tape-total"></span></span><a href="assets/desktop/mixtape/CREDITS.txt" target="_blank" rel="noopener">曲目与来源 ↗</a></p>
         <p class="credits" id="music-status" role="status"></p>
+        <div id="tunes" aria-label="曲目"></div>
       </div>
     </section>
     <section class="window" id="help" data-page-anchor data-title="桌面指南" data-icon-name="flower" hidden>

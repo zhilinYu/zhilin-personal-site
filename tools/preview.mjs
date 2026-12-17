@@ -30,9 +30,9 @@ export function createPreview(root=ROOT,status=()=>({ok:true}),{download=false}=
    res.setHeader('Content-Type',mime[path.extname(target)]||'application/octet-stream');
    if(target.endsWith('.zip'))res.setHeader('Content-Disposition','attachment');
    let range;
-   if(target.endsWith('.mp4')){
+   if(/\.(mp4|mp3)$/i.test(target)){
     const {size}=fs.statSync(target);
-    res.setHeader('Content-Type','video/mp4');
+    res.setHeader('Content-Type',target.toLowerCase().endsWith('.mp3')?'audio/mpeg':'video/mp4');
     res.setHeader('Accept-Ranges','bytes');
     const bytes=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
     if(bytes && (bytes[1] || bytes[2])){

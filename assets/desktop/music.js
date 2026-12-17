@@ -16,20 +16,21 @@
     ['云端来信', 'DREAM', 108, 'sine', [46,46,48,48,45,45,41,41],
       [77,0,74,72,0,70,0,65,67,72,76,0,79,0,76,0,81,0,79,0,76,72,69,0,65,0,72,0,77,0,0,0]]
   ];
-  // Store catalog identifiers only. The platform handles availability, playback and sign-in.
-  const oldies = [
-    ['有何不可','许嵩',1071359781],
-    ['客官不可以','徐良 / 小凌',6798611763],
-    ['不分手的恋爱','汪苏泷',6774649956],
-    ['素颜','许嵩 / 何曼婷',933793690],
-    ['坏女孩','徐良 / 小凌',6774679028],
-    ['小星星','汪苏泷',6774683142],
-    ['玫瑰花的葬礼','许嵩',933841971],
-    ['灰色头像','许嵩',1071376652],
-    ['埋葬冬天','汪苏泷 / 阿悄',6774683145],
-    ['断桥残雪','许嵩',933841963],
-    ['清明雨上','许嵩',1071359775],
-    ['犯贱','徐良 / 阿悄',6798611754]
+  // Original names, source and CC0 dedication are listed in mixtape/CREDITS.txt.
+  const retro = [
+    ["那年一起跳舞", "we-used-to-dance", 214],
+    ["霓虹夜色", "night-life", 224],
+    ["白日梦", "day-dreams", 198],
+    ["倒带键", "retro-soundtrack", 158],
+    ["青春剧场", "drama", 211],
+    ["午夜俱乐部", "mutant-club", 131],
+    ["超速五十", "50-over-the-speed-limit", 131],
+    ["旧合成器", "retro-synths", 223],
+    ["机器也有心事", "machines-with-feelings", 198],
+    ["城北焰火", "fires-uptown", 191],
+    ["网络焦虑", "cyber-anxiety", 170],
+    ["迷失丛林", "lost-in-the-jungle", 162],
+    ["致超级电脑先生", "dear-mr-super-computer", 140]
   ];
   // Render only the selected piece. An audio buffer keeps time even in background tabs.
   async function arrange([,style,bpm,voice,bass,melody]) {
@@ -71,55 +72,95 @@
     return mix.startRendering();
   }
 
-  const deck = $('#deck'), player = $('#retro-player'), link = $('#retro a');
-  const video = $('#cinema video'), volume = $('#music input'), label = $('.music span');
-  let side='a', index=0, classic=-1, repeat=false;
-  let context, gain, source, generation=0, playing=false;
-  try { volume.value = localStorage.getItem('lingji-volume') ?? 55; } catch {}
+  const deck = $('#deck'), audio = $('#mixtape'), video = $('#cinema video');
+  const volume = $('#music [aria-label="音量"]'), seek = $('#tape-seek');
+  const label = $('.music span'), status = $('#music-status');
+  const clock = seconds => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+  const positions = {a:0,b:0};
+  const length = retro.reduce((total,track)=>total+track[2],0);
+  $('#tape-total').textContent=retro.length+' 首 · '+clock(length);
+  let side='b', index=0, repeat=false, playing=false;
+  let context, gain, source, generation=0;
+  const playlist = () => side==='b' ? retro : tunes;
+  try {
+    const saved=localStorage.getItem('lingji-volume');
+    if (saved!==null) volume.value=saved;
+  } catch {}
+  audio.volume=volume.value/100;
+  function progress() {
+    if (side!=='b') return;
+    const duration = Number.isFinite(audio.duration) && audio.hasAttribute('src') ? audio.duration : retro[index][2];
+    seek.max=duration;
+    seek.value=audio.currentTime;
+    seek.disabled=!audio.readyState;
+    seek.setAttribute('aria-valuetext',clock(audio.currentTime)+' / '+clock(Math.round(duration)));
+    $('#elapsed').textContent=clock(audio.currentTime);
+    $('#duration').textContent=clock(Math.round(duration));
+  }
   function paint() {
-    const track = tunes[index];
-    $('#song-name').textContent = track[0];
-    $('#style-name').textContent = track[1]+' / '+track[2]+' BPM';
-    $('[data-toggle]').textContent = playing ? 'Ⅱ 暂停' : '▶ 播放';
+    const track=playlist()[index];
+    $('#song-name').textContent=track[0];
+    $('#style-name').textContent=side==='b'?'HOLIZNA / '+String(index+1).padStart(2,'0'):track[1]+' / '+track[2]+' BPM';
+    $('[data-toggle]').textContent=playing?'Ⅱ 暂停':'▶ 播放';
     deck.classList.toggle('running',playing);
-    label.textContent = playing ? track[0] : classic>=0 ? '怀旧歌单' : '随身听';
-    $('.music').classList.toggle('on',playing || classic>=0);
+    label.textContent=playing?track[0]:'随身听';
+    $('.music').classList.toggle('on',playing);
     $('.music').setAttribute('aria-label','打开灵机随身听'+(playing?'，正在播放'+track[0]:''));
-    $('#music-status').textContent = side==='a'?'最小化后继续播放 · 关闭随身听停止播放':'';
+    status.textContent='';
     $('#tunes').querySelectorAll('button').forEach((b,i)=>{
-      const chosen = i===(side==='a'?index:classic);
-      b.setAttribute('aria-pressed',String(chosen));
-      b.firstElementChild.textContent = chosen?'♫':String(i+1).padStart(2,'0');
+      b.setAttribute('aria-pressed',String(i===index));
+      b.firstElementChild.textContent=i===index?'♫':String(i+1).padStart(2,'0');
     });
+    progress();
+  }
+  function revealTrack() {
+    const list=$('#tunes'), row=list.children[index];
+    if (!list.clientHeight || !row) return;
+    const distance=row.getBoundingClientRect().top-list.getBoundingClientRect().top;
+    if (distance<0 || distance+row.offsetHeight>list.clientHeight)
+      list.scrollTop+=distance;
   }
   function stop() {
     generation++;
     if (source) { source.onended=null; source.stop(); source.disconnect(); source=null; }
     if (context) { context.close(); context=null; }
-    playing=false;
-    if (classic>=0) {
-      classic=-1;
-      player.textContent='♫　选首歌，回到那年放学后';
-      link.hidden=true;
-      link.removeAttribute('href');
+    if (audio.hasAttribute('src')) {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
     }
+    playing=false;
     paint();
   }
+  function failed(run) {
+    if (run!==generation) return;
+    stop();
+    status.textContent='这首歌暂时无法播放，请重试或切换下一首。';
+  }
   async function play(i) {
-    const run = ++generation;
-    index = (i+tunes.length)%tunes.length;
+    const run=++generation;
+    const tracks=playlist();
+    index=positions[side]=(i+tracks.length)%tracks.length;
+    revealTrack();
     video.pause();
-    if (source) { source.onended=null; source.stop(); source.disconnect(); source=null; }
+    playing=true;
     try {
+      if (side==='b') {
+        audio.src='assets/desktop/mixtape/'+tracks[index][1]+'.mp3';
+        audio.loop=repeat;
+        paint();
+        await audio.play();
+        return;
+      }
+      if (source) { source.onended=null; source.stop(); source.disconnect(); source=null; }
       if (!context) {
-        context = new AudioContext();
-        gain = context.createGain();
+        context=new AudioContext();
+        gain=context.createGain();
         gain.connect(context.destination);
         gain.gain.value=volume.value/100;
       }
-      playing=true;
       paint();
-      const [buffer] = await Promise.all([arrange(tunes[index]),context.resume()]);
+      const [buffer]=await Promise.all([arrange(tracks[index]),context.resume()]);
       if (run!==generation) return;
       source=context.createBufferSource();
       source.buffer=buffer;
@@ -127,51 +168,54 @@
       source.connect(gain);
       source.onended=()=>{ if(run===generation) play(index+1); };
       source.start();
-    } catch {
-      if (run!==generation) return;
-      stop();
-      $('#music-status').textContent='浏览器未能播放，请重新点播放或换个浏览器。';
+    } catch (error) {
+      if (error.name!=='AbortError') failed(run);
     }
   }
   function toggle() {
+    if (side==='b') {
+      if (!audio.hasAttribute('src')) return play(index);
+      if (!audio.paused) audio.pause();
+      else {
+        video.pause();
+        const run=generation;
+        audio.play().catch(error=>{if(error.name!=='AbortError') failed(run)});
+      }
+      return;
+    }
     if (!context) return play(index);
-    if (playing) context.suspend(); else { video.pause(); context.resume(); }
+    if (playing) context.suspend(); else {video.pause();context.resume();}
     playing=!playing;
     paint();
-  }
-  function listen(i) {
-    video.pause();
-    classic=i;
-    const [title,artist,id]=oldies[i];
-    const frame=document.createElement('iframe');
-    frame.title=title+' · '+artist+' · Apple Music 官方播放器';
-    frame.allow='autoplay; encrypted-media';
-    frame.src='https://embed.music.apple.com/cn/song/'+id;
-    link.href='https://music.apple.com/cn/song/'+id;
-    link.hidden=false;
-    player.replaceChildren(frame);
-    paint();
-    $('#music .pane').scrollTop=0;
   }
   function flip(value) {
     if (side!==value) stop();
     side=value;
-    $('#music').querySelectorAll('[data-side]').forEach(button=>{
-      button.setAttribute('aria-pressed',String(side===button.dataset.side));
-    });
-    const local = side==='a';
-    deck.hidden=!local;
-    $('#retro').hidden=local;
-    $('#tunes').replaceChildren(...(local?tunes:oldies).map(([title,by],i)=>{
+    index=positions[side];
+    const songs=side==='b';
+    document.querySelectorAll('[data-side]').forEach(b=>b.setAttribute('aria-pressed',String(side===b.dataset.side)));
+    deck.dataset.tape=side;
+    $('.sticker span').textContent=songs?'Ｂ':'Ａ';
+    $('#tape-timeline').hidden=$('#tape-credit').hidden=!songs;
+    $('#tunes').replaceChildren(...playlist().map(([title,style,duration],i)=>{
       const b=document.createElement('button');
       b.innerHTML='<span></span><strong></strong><small></small>';
       b.children[1].textContent=title;
-      b.children[2].textContent=by;
-      b.onclick=()=>local?(index===i?toggle():play(i)):listen(i);
+      b.children[2].textContent=songs?clock(duration):style;
+      b.onclick=()=>index===i?toggle():play(i);
       return b;
     }));
+    $('#tunes').scrollTop=0;
+    revealTrack();
     paint();
   }
+  for(const event of ['play','pause','playing']) audio.addEventListener(event,()=>{
+    if (side==='b' && audio.hasAttribute('src')) { playing=!audio.paused; paint(); }
+  });
+  audio.onended=()=>{if(side==='b' && audio.ended) play(index+1)};
+  audio.onerror=()=>{if(side==='b' && audio.error && audio.hasAttribute('src')) failed(generation)};
+  audio.onloadedmetadata=audio.ontimeupdate=progress;
+  seek.oninput=()=>{if(audio.readyState) audio.currentTime=Number(seek.value)};
   document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{if(side!==b.dataset.side)flip(b.dataset.side)});
   $('[data-toggle]').onclick=toggle;
   $('[data-prev]').onclick=()=>play(index-1);
@@ -180,13 +224,15 @@
     repeat=!repeat;
     e.currentTarget.textContent=repeat?'单曲循环':'顺序循环';
     e.currentTarget.setAttribute('aria-pressed',String(repeat));
+    audio.loop=repeat;
     if (source) source.loop=repeat;
   };
   volume.oninput=()=>{
-    if (context) gain.gain.setTargetAtTime(volume.value/100,context.currentTime,.015);
+    audio.volume=volume.value/100;
+    if (context) gain.gain.setTargetAtTime(audio.volume,context.currentTime,.015);
     try {localStorage.setItem('lingji-volume',volume.value)} catch {}
   };
   $('#music').addEventListener('desktopclose',stop);
   video.addEventListener('play',stop);
-  flip('a');
+  flip('b');
 })();

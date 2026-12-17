@@ -60,13 +60,23 @@ test('the desktop shows Chengdu and keeps the contact QR separate from checkout'
   assert.equal(readFileSync(new URL('assets/desktop/wechat.png',root)).subarray(1,4).toString(),'PNG');
 });
 
-test('the radio only loads the official remote player after a song is selected',()=>{
+test('radio plays the full local CC0 collection without an external player',()=>{
   assert.match(page,/class="music" data-app="music"/);
   assert.match(page,/id="music" data-page-anchor/);
-  assert.doesNotMatch(page,/src="https:\/\/embed\.music\.apple\.com/);
+  assert.match(page,/<audio id="mixtape" preload="none"><\/audio>/);
   const radio=readFileSync(new URL('assets/desktop/music.js',root),'utf8');
-  assert.match(radio,/https:\/\/embed\.music\.apple\.com\/cn\/song\//);
-  assert.doesNotMatch(radio,/https?:\/\/[^\s]+?\.(?:mp3|m4a|aac)/);
+  assert.doesNotMatch(radio,/https?:\/\/|iframe/);
+  const tracks=JSON.parse(radio.match(/const retro = (\[[\s\S]*?\]);/)[1]);
+  assert.equal(new Set(tracks.map(track=>track[1])).size,tracks.length);
+  assert.equal(tracks.length,13);
+  const credits=readFileSync(new URL('assets/desktop/mixtape/CREDITS.txt',root),'utf8');
+  assert.match(credits,/CC0 1.0/);
+  for(const [,slug,seconds] of tracks){
+    assert.ok(credits.includes(slug+'.mp3'));
+    assert.ok(seconds>120);
+    const bytes=readFileSync(new URL('assets/desktop/mixtape/'+slug+'.mp3',root)).length;
+    assert.ok(Math.abs(bytes/20000-seconds)<2,slug);
+  }
   assert.match(radio,/addEventListener\('desktopclose',stop\)/);
 });
 
