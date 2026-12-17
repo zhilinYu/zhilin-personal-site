@@ -144,7 +144,7 @@
     classic=i;
     const [title,artist,id]=oldies[i];
     const frame=document.createElement('iframe');
-    frame.title=title+' · '+artist+' · Apple Music 试听';
+    frame.title=title+' · '+artist+' · Apple Music 官方播放器';
     frame.allow='autoplay; encrypted-media';
     frame.src='https://embed.music.apple.com/cn/song/'+id;
     link.href='https://music.apple.com/cn/song/'+id;
