@@ -367,6 +367,7 @@
   }
   $('[data-shuffle]').onclick = drawIdea;
   route();
+  window.LingjiCatalog?.openFromLocation?.();
 
 // Map the cat's painted position through the wallpaper's cover crop.
 const cat=$('#rooftop');

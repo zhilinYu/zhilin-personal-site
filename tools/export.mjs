@@ -9,7 +9,7 @@ export function exportSite(root=ROOT,out=path.join(ROOT,'deployment/site')) {
  if(fs.existsSync(out)&&fs.lstatSync(out).isSymbolicLink())throw Error('发布目录不能是符号链接');
  buildSite(root);fs.mkdirSync(path.dirname(out),{recursive:true});const stage=fs.mkdtempSync(out+'.tmp-');
  try{
- for(const name of ['index.html','assets','admin','resume'])fs.cpSync(path.join(root,name),path.join(stage,name),{recursive:true,filter:source=>{
+ for(const name of ['index.html','robots.txt','sitemap.xml','llms.txt','assets','admin','resume'])fs.cpSync(path.join(root,name),path.join(stage,name),{recursive:true,filter:source=>{
   if(fs.lstatSync(source).isSymbolicLink())throw Error('发布资源不能包含符号链接');
   if(fs.statSync(source).isDirectory())return true;
   if(source.includes(path.sep+'uploads'+path.sep)&&!['.zip','.png','.jpg','.jpeg','.webp','.gif'].includes(path.extname(source).toLowerCase()))throw Error('公开上传目录包含不允许发布的文件');

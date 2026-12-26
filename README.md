@@ -2,6 +2,8 @@
 
 「一些灵感，在这里变成作品。」首页是成都晚霞下的像素桌面。双击 `打开灵机派.command` 在 Mac 上启动本机预览，或者使用 Node.js 22 运行 `node tools/preview.mjs` 后访问 <http://127.0.0.1:8795/>。可以直接用浏览器打开 `index.html` 查看主要内容。像素跳跃和 3D 游戏画廊需要本地 HTTP 服务。行情和外部链接需要联网，静态预览不会发起付款。
 
+首页首屏的「关于灵机派」窗口内提供 A 股投研提示词与工具入口；详情弹窗会列出相关提示词或服务，可直接查看或微信扫码购买。每个条目都可分享直达链接，例如 `/?item=trend-leader#research`，关闭详情后会清理 `item` 参数。禁用 JavaScript 时，页面会显示完整的产品、服务和文章静态正文；构建会同时生成 `robots.txt`、`sitemap.xml` 与供 AI 检索引用的 `llms.txt`。
+
 | 桌面入口 | 内容 |
 | --- | --- |
 | `#cinema` | 灵机影院，五部 GPT-6.3 Astra 在线短片与三部本地星空短片，支持选片、进度跳转与全屏 |
@@ -51,8 +53,8 @@ npm run preview:payment
 
 - `content/` 存放后台编辑的内容。开启公开展示的文章进入手记，带「股票研究」标签的文章单独列在研究区。提示词与 Skills 支持搜索，工具箱默认先展示六项。收费条目只含公开介绍。
 - `content/settings/market.json` 对应后台「站点设置 → 实时行情」。股票研究窗口使用这份配置。`assets/market.js` 只在行情页可见且窗口处于前台时轮询腾讯行情。开盘期间每 5 秒刷新报价，每分钟刷新分时。接口不可用时不影响其他内容。
-- `tools/build.mjs` 读取 `templates/index.html` 和内容目录生成首页。精选作品的顺序和封面在 `works()` 中配置，标题与说明来自对应的产品或 Skill。窗口和应用样式在 `assets/desktop/`，窗口管理、快捷入口和研究卡在 `assets/desktop/os.js`，详情、筛选与配色在 `assets/skin.js`。个人署名和个人账号链接在 `publicCopy()` 中转为品牌展示，后台原稿保留。
-- `node tools/export.mjs` 导出 `deployment/site/`。生成包不提交 Git，脚本和样式链接带内容哈希。
+- `tools/build.mjs` 读取 `templates/index.html` 和内容目录生成首页。精选作品的顺序和封面在 `works()` 中配置，标题与说明来自对应的产品或 Skill。窗口和应用样式在 `assets/desktop/`，窗口管理、快捷入口和研究卡在 `assets/desktop/os.js`，详情、筛选与配色在 `assets/skin.js`。个人署名和个人账号链接在 `publicCopy()` 中转为品牌展示，后台原稿保留。`tools/seo.mjs` 根据同一批公开内容生成首页 SEO 元信息、JSON-LD、静态降级正文、`robots.txt`、`sitemap.xml` 和 `llms.txt`；详情直达链接使用 `?item=<id>#<anchor>`。
+- `node tools/export.mjs` 导出 `deployment/site/`。生成包不提交 Git，脚本和样式链接带内容哈希，并包含根目录的 `robots.txt`、`sitemap.xml`、`llms.txt`，由现有静态站点直接提供。
 - `payment/`、`deploy/`：沿用既有支付、私有交付和发布备份门禁；私有配置、订单库和其他收费商品 ZIP 均不进入 Git 或静态发布包。按原文件 SHA-256 命名的量化风控 ZIP 是用户提供并明确要求公开的静态附件，内容与来源保持原样。
 - `.github/workflows/verify-site.yml`：分支和 PR 仅测试构建，不接触服务器或部署凭据。
 - `.github/workflows/content-deploy.yml`：沿用已上线 CMS 的静态发布流程，只发布公开内容，不重启支付服务。

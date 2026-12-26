@@ -18,6 +18,16 @@
   const checkoutState = window.ZhilinCheckout = { available: false, availableFor: () => false };
   let availableSkus = new Set();
   let active = null, timer = 0, qrUrl = '', generation = 0, pollSequence = 0, downloading = false, buying = false;
+  function syncBuyButtons() {
+    document.querySelectorAll('[data-buy-sku]').forEach(button => {
+      const sku = button.dataset.buySku;
+      const item = catalog.get(sku);
+      if (!item) return;
+      const ready = Boolean(checkoutState.available && item.sellable && checkoutState.availableFor(sku));
+      button.disabled = !ready;
+      button.textContent = ready ? '微信扫码购买' : '购买暂未开放';
+    });
+  }
 
   function purchases() {
     try {
@@ -248,13 +258,15 @@
     if (!order.id && !await prepareOrder(order, current)) return;
     if (current === generation) poll(current);
   }
+  function beginPurchase(sku) {
+    if (!checkoutState.availableFor(sku) || !catalog.get(sku)?.sellable || buying) return;
+    if (detail.open) detail.close();
+    return buy(sku);
+  }
+  checkoutState.buy = beginPurchase;
+  checkoutState.sync = syncBuyButtons;
   document.querySelectorAll('[data-buy-sku]').forEach(button => {
-    button.addEventListener('click', () => {
-      const sku = button.dataset.buySku;
-      if (!checkoutState.availableFor(sku) || !catalog.get(sku)?.sellable || buying) return;
-      if (detail.open) detail.close();
-      return buy(sku);
-    });
+    button.addEventListener('click', () => beginPurchase(button.dataset.buySku));
   });
   if (typeof location !== 'undefined' && location.protocol === 'file:') return;
   api('status').then(r => r.json()).then(data => {
@@ -264,10 +276,6 @@
     availableSkus = new Set(Array.isArray(supported) ? supported : []);
     checkoutState.available = true;
     checkoutState.availableFor = sku => availableSkus.has(sku);
-    document.querySelectorAll('[data-buy-sku]').forEach(button => {
-      const item = catalog.get(button.dataset.buySku);
-      if (!item?.sellable || !checkoutState.availableFor(item.sku)) return;
-      button.disabled = false; button.textContent = '微信扫码购买';
-    });
+    syncBuyButtons();
   }).catch(() => {});
 })();

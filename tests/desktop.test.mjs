@@ -16,7 +16,7 @@ test('desktop entry points open unique windows in the actual build',()=>{
   for(const [,id] of page.matchAll(/data-app="([^"]+)"/g)) assert.ok(windows.has(id),id);
   for(const [,icon] of page.matchAll(/data-icon="([^"]+)"/g)) assert.ok(ids.includes('px-'+icon),icon);
   assert.match(page,/灵机派 OS/);
-  assert.doesNotMatch(page,/志林|zhilin|163\.com|lingjipai-four|mailto:/i);
+  assert.doesNotMatch(page.replace(/https:\/\/zhilin\.club/g,''),/志林|zhilin|163\.com|lingjipai-four|mailto:/i);
   for(const [,ref] of page.matchAll(/(?:src|href)="(assets\/[^?#"]+)/g)) {
     assert.ok(existsSync(new URL(ref,root)),ref);
   }

@@ -262,3 +262,64 @@ dialog h2{font-size:24px;line-height:1.4;margin:10px 0 14px;clear:both}
   #research .research-tabs{display:flex;flex-wrap:wrap;gap:6px}
   #research .research-tabs button{flex:auto;min-width:max-content;text-align:center;padding:6px 8px}
 }
+
+/* Study prompts entry inside the about window and related offers in item details */
+.study-offers{margin:0 37px 22px;border:2px solid var(--fg);border-radius:6px;background:var(--box);box-shadow:3px 3px var(--fg);overflow:hidden;font-size:13px;flex:none}
+.study-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 13px;background:var(--title);border-bottom:2px solid var(--fg);color:var(--ink)}
+.study-head small,.study-item small,.study-more-links span{font:11px/1.45 var(--mono)}
+.study-head small{display:block;opacity:.78;letter-spacing:.02em}
+.study-head h2{font-size:16px;line-height:1.35;margin:2px 0 0;letter-spacing:-.02em}
+.study-more{color:var(--ink);font:650 12px/1.4 var(--mono);white-space:nowrap;padding-top:2px}
+.study-more:hover{text-decoration:underline}
+.study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.study-item{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 12px;border-bottom:1px dashed var(--rule);background:var(--box);color:var(--fg)}
+.study-item:nth-child(odd){border-right:1px dashed var(--rule)}
+.study-item:hover{background:var(--soft);color:var(--accent)}
+[data-theme="graphite"] .study-item:hover{background:#3d335b}
+.study-name{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.study-name strong{font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.study-name small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.study-price{font:700 14px/1.3 var(--mono);color:var(--up);white-space:nowrap}
+.study-more-links{display:flex;flex-direction:column}
+.study-more-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px dashed var(--rule);color:var(--copy);font-size:12px;line-height:1.5}
+.study-more-links a:hover{background:var(--soft);color:var(--accent)}
+.study-more-links a b{font-weight:600}
+.study-more-links a span{color:var(--accent);font-weight:650;white-space:nowrap}
+.dialog-related{margin-top:22px;padding-top:14px;border-top:2px dashed var(--rule)}
+.dialog-related .related-head small{font:11px/1.4 var(--mono);color:var(--muted);letter-spacing:.04em}
+.dialog-related .related-head h3{font-size:16px;margin:3px 0 10px}
+.related-list{display:grid;gap:8px}
+.related-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1.5px solid var(--rule);border-radius:5px;background:var(--soft)}
+.related-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.related-info strong{font-size:14px;line-height:1.4}
+.related-info small{font-size:12px;line-height:1.5;color:var(--muted)}
+.related-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px;flex:none}
+.related-actions button.link{padding:2px 0;font-size:13px}
+.related-price{font:700 13px/1.4 var(--mono);color:var(--up);white-space:nowrap}
+.related-buy{background:var(--mint);color:var(--ink);border:2px solid var(--ink);border-radius:4px;box-shadow:2px 2px var(--ink);padding:6px 10px;font-weight:600;font-size:13px;line-height:1.4;white-space:nowrap}
+.related-buy:disabled{opacity:.65;box-shadow:none;cursor:not-allowed;background:var(--rule)}
+@media(max-width:720px){
+ .study-offers{margin:0 16px 16px}
+ .study-grid{grid-template-columns:1fr}
+ .study-item:nth-child(odd){border-right:0}
+}
+@media(max-width:520px){
+ .related-row{flex-direction:column;align-items:flex-start}
+ .related-actions{justify-content:flex-start}
+}
+/* Static fallback shown when JavaScript is disabled; search crawlers can still read it. */
+.nojs-page{position:fixed;inset:0;z-index:99999;overflow:auto;padding:32px 20px 56px;background:#fffaf1;color:#272143;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.nojs-page>header{display:block;position:static;height:auto;padding:0;background:none;backdrop-filter:none;border:0;font:inherit;color:inherit;z-index:auto}
+.nojs-page>header,.nojs-page>section,.nojs-page>footer{max-width:760px;margin-left:auto;margin-right:auto}
+.nojs-page .nojs-kicker{font:12px/1.5 "SFMono-Regular",Consolas,monospace;color:#4f36b8;letter-spacing:.04em}
+.nojs-page h1{font-size:28px;line-height:1.35;margin:8px 0 12px;letter-spacing:-.02em}
+.nojs-page h2{font-size:20px;line-height:1.4;margin:28px 0 10px;border-bottom:2px solid #272143;padding-bottom:4px}
+.nojs-page h3{font-size:17px;line-height:1.5;margin:18px 0 6px}
+.nojs-page p,.nojs-page li{color:#473f64}
+.nojs-page ul{padding-left:22px}
+.nojs-page li{margin:5px 0}
+.nojs-page a{color:#4f36b8;text-decoration:underline;text-underline-offset:2px}
+.nojs-page article{border-top:1px dashed #c1b6dc;padding-top:16px;margin-top:16px}
+.nojs-page article p:first-of-type{font:12px/1.6 "SFMono-Regular",Consolas,monospace;color:#675d7f;margin-bottom:4px}
+.nojs-page .markdown-body h2{font-size:18px;margin:18px 0 8px;border:0;padding:0}
+.nojs-page footer{margin-top:28px;border-top:1px dashed #c1b6dc;padding-top:12px;font-size:13px;color:#675d7f}

@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import MarkdownIt from 'markdown-it';
 import {SHOP_CATALOG,displayPrice,paymentSku} from './shop-catalog.mjs';
 import {versionStaticAssets} from './asset-versions.mjs';
+import {buildJsonLd,buildLlmsTxt,buildNoScriptContent,buildRobotsTxt,buildSitemapXml,buildStudyOffers} from './seo.mjs';
 
 export const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const collections={articles:['article'],prompts:['open-prompt','paid-prompt','link-prompt'],skills:['skill','local-skill']};
@@ -264,6 +265,9 @@ export function buildSite(root=ROOT) {
     RESEARCH_PROMPTS:researchRows(research.filter(x=>category(x)==='prompt')),
     RESEARCH_SKILLS:researchRows(research.filter(x=>category(x)==='skill')),
     SERVICES:services(items.filter(x=>x.type==='service')),
+    STUDY_OFFERS:buildStudyOffers(items),
+    JSON_LD:JSON.stringify(buildJsonLd(items)).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026'),
+    NOJS:buildNoScriptContent(items),
     MARKET:JSON.stringify(loadMarket(root)).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026'),
     DATA:JSON.stringify(items).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')
   };
@@ -274,6 +278,9 @@ export function buildSite(root=ROOT) {
   output=output.replace('<!-- CMS:SHOP -->',()=>JSON.stringify(shop).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029'));
   output=versionStaticAssets(output,root,'index.html');
   atomicWrite(path.join(root,'index.html'),output);
+  atomicWrite(path.join(root,'robots.txt'),buildRobotsTxt());
+  atomicWrite(path.join(root,'sitemap.xml'),buildSitemapXml());
+  atomicWrite(path.join(root,'llms.txt'),buildLlmsTxt(items));
   atomicWrite(path.join(root,'资源/内容与来源.json'),JSON.stringify({checked_at:new Date().toISOString().slice(0,10),items:publicRaw},null,2)+'\n');
   return {items,output};
 }

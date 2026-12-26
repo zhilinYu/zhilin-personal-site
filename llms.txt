@@ -1,0 +1,76 @@
+# 灵机派
+
+> 灵机派是位于成都的 AI 创作与独立开发工作室。站点提供 A 股投研提示词、免费研究模板、AI 工具配置与工作流搭建服务，以及像素桌面、短片、实验和小游戏。
+
+- 站点：https://zhilin.club/
+- 站点地图：https://zhilin.club/sitemap.xml
+
+## A 股投研提示词与工具（微信扫码购买）
+
+- [A 股研究提示词｜趋势与龙头](https://zhilin.club/?item=trend-leader#research): 整理市场方向、趋势结构和板块观察的研究资料。（¥9.9）
+- [A 股研究提示词｜游资弹性](https://zhilin.club/?item=hot-money#research): 梳理市场情绪、成交变化与板块波动的观察维度。（¥9.9）
+- [A 股研究提示词｜逆势抗跌](https://zhilin.club/?item=countertrend#research): 整理市场波动时的相对强度、板块表现和成交变化。（¥9.9）
+- [A 股研究提示词｜涨停回吐](https://zhilin.club/?item=limit-up-pullback#research): 整理涨停后价格、成交和波动情况的复盘维度。（¥9.9）
+- [自动匹配策略研究助手](https://zhilin.club/?item=ashare-local#research): 整合趋势龙头、游资弹性、逆势抗跌、量化风控与涨停回吐五种研究方法，帮助梳理选股线索、风险边界与证据。（¥99.0）
+
+## 免费研究模板
+
+- [A 股研究提示词｜量化风控](https://zhilin.club/?item=quant-risk#research): 整理市场状态、筛选条件和风险复核的研究模板。原版 ZIP 免费下载，不含行情数据或股票名单。（研究提示词 · 免费下载）
+- [A 股研究资料整理卡 · Lite](https://zhilin.club/?item=v6-lite#research): 整理用户提供的公开资料，记录来源、数据时间、观察要点和不确定性。（免费体验）
+
+## AI 投研与工具服务
+
+- [远程协助配置 AI 研究工具](https://zhilin.club/?item=investment-agent-remote#services): 一对一远程协助配置 AI 工具，讲解提示词与 Skill 的基本用法。（¥99.0）
+- [一对一 AI 工具使用咨询](https://zhilin.club/?item=one-on-one#services): 围绕 AI 工具、提示词和资料整理流程，讨论操作问题与使用方法。（¥199.0）
+- [AI 研究工具工作流定制](https://zhilin.club/?item=workflow-building#services): 围绕资料整理和信息核验，配置 AI 工具与通用工作流程。（¥199.0）
+
+## 投研手记与创作手记
+
+- [AI 工作流失败后怎么重试？先确认动作有没有发生](https://zhilin.club/?item=workflow-retry-recovery-20261024#articles): 区分未执行、已完成与结果不明，用模拟任务清单说明幂等、局部恢复和人工接手。（AI 科普 · 2026-10-24）
+- [AI 知识库有引用就可靠吗？把检索、证据和版本分开检查](https://zhilin.club/?item=rag-evidence-checks-20261023#articles): 用模拟售后问答拆开 RAG 的三道检查，找到资料不等于结论正确，能打开引用也不代表版本适用。（AI 科普 · 2026-10-23）
+- [AI 读网页和文档时，怎样避免把资料当命令？](https://zhilin.club/?item=prompt-injection-boundary-20261022#articles): 从模拟资料整理场景出发，分清外部内容、用户授权与工具执行，避免把格式正确当作安全。（AI 科普 · 2026-10-22）
+- [怎么判断提示词真的变好了？从小样本回归评测开始](https://zhilin.club/?item=prompt-eval-baseline-20261021#articles): 固定案例与验收规则比较新旧提示词，分开记录事实错误、严重失败与未测试项。（AI 科普 · 2026-10-21）
+- [AI 输出 JSON 为什么还会出错？结构化输出的三层验收](https://zhilin.club/?item=structured-output-checks-20261020#articles): 区分格式、业务事实与执行权限，用模拟会议任务说明如何处理空值、异常与待确认项。（AI 科普 · 2026-10-20）
+- [给 AI 多少背景资料才够？用一份需求上下文包减少返工](https://zhilin.club/?item=ai-context-pack-20261019#articles): 把任务、事实、参考材料和待确认事项分开，用模拟案例说明如何准备可检查的 AI 需求输入。（AI 科普 · 2026-10-19）
+- [GitHub 上的提示词和 Skill 怎么选？先过这四道检查](https://zhilin.club/?item=github-ai-resource-check-20261018#articles): 不把 Stars 当质量评分：用来源、许可、执行边界和模拟验收卡，判断一个 AI 资源是否值得尝试。（AI 科普 · 2026-10-18）
+- [提示词、Skill 和工作流有什么区别？从会议纪要说清楚](https://zhilin.club/?item=prompt-skill-workflow-20261017#articles): 用一个模拟会议场景，区分任务指令、可复用技能和多步骤流程，判断什么时候需要哪一种。（AI 科普 · 2026-10-17）
+- [提示词怎么写？把模糊需求变成可检查的任务](https://zhilin.club/?item=prompt-checkable-tasks-20261016#articles): 用目标、材料、约束和验收四个问题，把“帮我写一下”变成一张能核对的任务卡。（AI 科普 · 2026-10-16）
+- [AI 选股决策卡 V6 Lite](https://zhilin.club/?item=article-0#research): 先显示数据时间、数据源、复权方式与缺失字段。数据不足时，停止生成具体价位。（AI RESEARCH）
+- [别只说“看好”](https://zhilin.club/?item=article-1#research): 把研究结论写成能检查的条件：参考入场、确认信号、止损、目标与仓位。（CONTENT / V6）
+- [仓位要从风险反推](https://zhilin.club/?item=article-2#research): 允许亏损金额 ÷ 每股风险 = 理论股数，再检查市场仓位上限。（RESEARCH METHOD）
+- [把合作内容讲清楚](https://zhilin.club/?item=article-3#articles): 从业务目标、技术边界到验收标准，每一步都可讨论、可交付。（WORK / CONSULTING）
+- [能落地，才算好方案](https://zhilin.club/?item=article-4#articles): 真实业务约束、工程协作与长期维护，决定方案是否有用。（ENGINEERING）
+- [把 AI 想法做成产品](https://zhilin.club/?item=article-5#articles): 从产品判断、原型搭建到工程交付，用可运行的结果验证想法。（AI APPLICATION）
+
+## AI 工具箱
+
+- [AI 漫剧分镜](https://zhilin.club/?item=storyboard#library): 把剧本拆成镜头表，并保持动作、场景与角色状态连贯。（漫剧创作）
+- [角色设定与一致性](https://zhilin.club/?item=character-sheet#library): 先固定角色身份、造型与材质，再写可复用的角色板和场景提示词。（生图 / 角色资产）
+- [GPT Image 生图合集](https://zhilin.club/?item=gpt-image-library#library): 浏览人物、海报、产品展示、角色设定等类别的提示词案例。（生图灵感库）
+- [Nano Banana 提示词库](https://zhilin.club/?item=nano-banana-library#library): 从构图、质感和视觉任务出发，寻找适合自己作品的生图思路。（生图灵感库）
+- [本体论驱动 AI 漫剧](https://zhilin.club/?item=ontology-drama#library): 用结构化故事状态连接分集、情节、镜头与提示词，检查跨集一致性。（灵机派 · 开源 Skill）
+- [科普漫画制作](https://zhilin.club/?item=comic-production#library): 把选题、分格、生图与长图编排串成可重复的漫画制作流程。（灵机派 · 开源 Skill）
+- [收藏链接管家](https://zhilin.club/?item=bookmark-manager#library): 解析收藏链接，识别可执行步骤，再整理成结构化知识笔记。（灵机派 · 开源 Skill）
+- [Frontend Design](https://zhilin.club/?item=frontend-design#library): 从产品内容、字体、构图和视觉细节出发，形成有辨识度的界面。（开源精选）
+- [Superpowers](https://zhilin.club/?item=superpowers#library): 重点读 brainstorming：澄清真实需求、标注推测、检查交接缺口，再进入计划与实现。（日更精选 · 未实测）
+- [Drama Skills](https://zhilin.club/?item=drama-skills#library): 从剧本、角色资产、分镜到图片与视频提示词的漫剧创作技能集。（开源精选）
+- [prompts.chat 提示词库](https://zhilin.club/?item=prompts-chat-library#library): 从社区范例寻找任务表达思路，再补齐自己的材料、边界与验收要求。（日更精选 · 未实测）
+- [Anthropic 交互式提示词教程](https://zhilin.club/?item=anthropic-prompt-tutorial#library): 用章节练习理解指令、输入资料与输出格式；旧版教材，先核对当前模型兼容性。（日更精选 · 未实测）
+- [webapp-testing：让网页验收可复查](https://zhilin.club/?item=anthropic-webapp-testing#library): 用 Python Playwright 检查本地网页，保留截图与日志；先审查启动命令和数据写入边界。（日更精选 · 未实测）
+- [Structured Outputs：把提示词写成输出契约](https://zhilin.club/?item=openai-structured-outputs#library): 用 JSON Schema 约定输出结构，补上拒答、截断与业务事实检查；官方旧版示例，未实测。（日更精选 · 未实测）
+- [Prompt Engineering Guide：把需求写清楚](https://zhilin.club/?item=prompt-engineering-guide#library): 从指令、背景、输入与输出格式入手，学习可反复调整的提示词写法。（日更精选 · 未实测）
+- [Skill Creator：让技能有测试](https://zhilin.club/?item=anthropic-skill-creator#library): 补充有无技能对照、触发率与完成质量的区别，以及评分器、脚本权限和最终验收集边界。（重要更新 · 未实测）
+- [Notion Knowledge Capture：把讨论存成知识](https://zhilin.club/?item=notion-knowledge-capture#library): 把聊天与笔记整理成决策记录、操作指南或 FAQ，并保留来源和关联页面。（日更精选 · 未实测）
+- [Promptfoo：给提示词做回归检查](https://zhilin.club/?item=promptfoo-simple-test#library): 用同一批样例比较提示词版本，区分规则断言与模型评分；官方入门示例，未实测。（日更精选 · 未实测）
+- [Knowledge Synthesis：把多源证据讲清楚](https://zhilin.club/?item=anthropic-knowledge-synthesis#library): 合并跨工具重复信息，保留来源、冲突与时效；适合学习证据综合，不等于自动事实核验。（日更精选 · 未实测）
+- [Codex 工作流提示词：先定边界，再留证据](https://zhilin.club/?item=codex-workflow-handoffs#library): 用只读预检、分阶段审批和真实验证记录，减少开发代理接力时的范围漂移；官方方法导读，未实测。（日更精选 · 未实测）
+- [Internal Comms：把周报写成进展、计划与阻碍](https://zhilin.club/?item=anthropic-internal-comms#library): 按读者与沟通类型整理周报、简报和 FAQ；先确认时间范围与来源权限，不让热度替代事实。（日更精选 · 未实测）
+- [Create Quiz：按学习目标出复习题](https://zhilin.club/?item=fabric-create-quiz#library): 先写主题、学习目标与学习者水平，再生成留空答案的复习问题；不是自动阅卷或知识正确性保证。（日更精选 · 未实测）
+- [Doc Coauthoring：用陌生读者检验方案文档](https://zhilin.club/?item=anthropic-doc-coauthoring#library): 先补齐背景，再分章节共写，最后检查读者能否理解关键决策；阅读测试不替代事实与技术审核。（日更精选 · 未实测）
+- [Extract Wisdom：把长材料拆成可复核的阅读笔记](https://zhilin.club/?item=fabric-extract-wisdom#library): 从访谈、演讲与长文整理观点、引文和行动线索；分清原文说法与模型归纳，不把输出栏目当事实核查。（日更精选 · 未实测）
+
+## 使用说明
+
+- 收费提示词、Skill 与服务通过页面内的微信支付二维码购买；「加我微信」二维码仅用于联系，不参与结算。
+- 行情、历史试算与投研内容仅供学习和研究，不构成投资建议；历史试算不代表未来表现。
+- 本站访问统计使用自托管 Umami，仅在生产域名启用。
