@@ -110,11 +110,127 @@
 
   const dialog = document.getElementById("detail");
   const copyButton = document.getElementById("copy-prompt");
+  const related = dialog?.querySelector?.("#detailRelated");
+  const stockOffers = ["trend-leader", "hot-money", "countertrend", "limit-up-pullback", "ashare-local", "quant-risk"];
+  const stockIds = new Set([...stockOffers, "v6-lite"]);
+  const serviceOffers = ["investment-agent-remote", "one-on-one", "workflow-building"];
   let opener = null;
-  function openItem(id, button) {
+  function isStockItem(item) {
+    return Boolean(item) && (item.group === "stock" || stockIds.has(item.id) || (item.tags || []).includes("股票研究"));
+  }
+  function updateItemUrl(id) {
+    try {
+      const url = new URL(location.href);
+      if (id) url.searchParams.set("item", id);
+      else url.searchParams.delete("item");
+      const next = `${url.pathname}${url.search}${url.hash}`;
+      const current = `${location.pathname || ""}${location.search || ""}${location.hash || ""}`;
+      if (next === current) return;
+      if (typeof history?.replaceState === "function") history.replaceState(null, "", next);
+    } catch { /* Local file previews can keep their current address. */ }
+  }
+  function syncBuyButton(button, item) {
+    const ready = Boolean(item?.sku && window.ZhilinCheckout?.availableFor?.(item.sku));
+    button.disabled = !ready;
+    button.textContent = ready ? "微信扫码购买" : "购买暂未开放";
+  }
+  function syncRelatedButtons(container) {
+    container?.querySelectorAll?.("[data-buy-sku]").forEach(button => {
+      const sku = button.dataset.buySku;
+      const ready = Boolean(sku && window.ZhilinCheckout?.availableFor?.(sku));
+      button.disabled = !ready;
+      button.textContent = ready ? "微信扫码购买" : "购买暂未开放";
+    });
+  }
+  function relatedOffers(item) {
+    if (isStockItem(item)) {
+      return {
+        title: "相关投研提示词",
+        offers: stockOffers.map(id => catalog.get(id)).filter(offer => offer && offer.id !== item.id),
+      };
+    }
+    if (item.type === "article") {
+      return {
+        title: "需要协助落地？",
+        offers: serviceOffers.map(id => catalog.get(id)).filter(Boolean),
+      };
+    }
+    return null;
+  }
+  function renderRelated(item) {
+    if (!related || typeof document.createElement !== "function" || typeof related.replaceChildren !== "function") return;
+    const data = relatedOffers(item);
+    if (!data || !data.offers.length) {
+      related.replaceChildren();
+      related.hidden = true;
+      return;
+    }
+    const heading = document.createElement("div");
+    heading.className = "related-head";
+    const kicker = document.createElement("small");
+    kicker.textContent = "RELATED / 灵机派";
+    const title = document.createElement("h3");
+    title.textContent = data.title;
+    heading.append(kicker, title);
+    const list = document.createElement("div");
+    list.className = "related-list";
+    for (const offer of data.offers) {
+      const row = document.createElement("div");
+      row.className = "related-row";
+      const info = document.createElement("div");
+      info.className = "related-info";
+      const name = document.createElement("strong");
+      name.textContent = offer.title;
+      const note = document.createElement("small");
+      note.textContent = offer.desc || "";
+      info.append(name, note);
+      const actions = document.createElement("div");
+      actions.className = "related-actions";
+      const view = document.createElement("button");
+      view.type = "button";
+      view.className = "link";
+      view.dataset.relatedView = offer.id;
+      view.textContent = "查看";
+      view.addEventListener("click", () => openItem(offer.id, view));
+      actions.append(view);
+      if (offer.sku) {
+        const price = document.createElement("span");
+        price.className = "related-price";
+        price.textContent = offer.price || "";
+        const buy = document.createElement("button");
+        buy.type = "button";
+        buy.className = "related-buy";
+        buy.dataset.buySku = offer.sku;
+        buy.addEventListener("click", () => {
+          if (buy.disabled) return;
+          const checkout = window.ZhilinCheckout;
+          if (typeof checkout?.buy === "function") checkout.buy(offer.sku);
+        });
+        actions.append(price, buy);
+      } else if (offer.attachment) {
+        const download = document.createElement("a");
+        download.className = "link";
+        download.href = offer.attachment.replace(/^\//, "");
+        download.setAttribute("download", "");
+        download.textContent = "免费下载 ZIP ↓";
+        actions.append(download);
+      } else {
+        const tag = document.createElement("span");
+        tag.className = "related-price";
+        tag.textContent = offer.tag || "免费";
+        actions.append(tag);
+      }
+      row.append(info, actions);
+      list.append(row);
+    }
+    related.replaceChildren(heading, list);
+    related.hidden = false;
+    syncRelatedButtons(related);
+  }
+  function openItem(id, button, options = {}) {
     const item = catalog.get(id);
     if (!item) return;
-    opener = button;
+    opener = button || null;
     dialog.querySelector(".dialog-eyebrow").textContent = item.tag || item.type || "";
     dialog.querySelector("#detail-title").textContent = item.title + (item.price ? ` · ${item.price}` : "");
     dialog.querySelector(".dialog-description").textContent = item.desc === item.body ? "" : item.desc || "";
@@ -161,16 +277,30 @@
     const buy = dialog.querySelector("#detailBuy");
     buy.hidden = !item.sku;
     buy.dataset.buySku = item.sku || "";
-    buy.disabled = !window.ZhilinCheckout?.availableFor?.(item.sku);
-    buy.textContent = buy.disabled ? "购买暂未开放" : "微信扫码购买";
+    syncBuyButton(buy, item);
     dialog.querySelector(".dialog-status").textContent = "";
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
+    renderRelated(item);
+    if (!options.fromLocation) updateItemUrl(item.id);
+  }
+  function openFromLocation() {
+    let id = null;
+    try { id = new URLSearchParams(location.search || "").get("item"); } catch { /* Ignore malformed addresses. */ }
+    if (!id) return false;
+    const item = catalog.get(id);
+    if (!item) return false;
+    if (dialog?.open && dialog.dataset.item === id) return true;
+    openItem(id, null, {fromLocation: true});
+    return true;
   }
   document.querySelectorAll("[data-open]").forEach(button => {
-    button.addEventListener("click", () => openItem(button.dataset.open, button));
+    button.addEventListener("click", (event) => {
+      if (button.tagName === "A" && event?.preventDefault) event.preventDefault();
+      openItem(button.dataset.open, button);
+    });
   });
-  window.LingjiCatalog = {openItem, items: content};
+  window.LingjiCatalog = {openItem, openFromLocation, items: content};
   dialog?.querySelector(".dialog-close")?.addEventListener("click", () => dialog.close());
   dialog?.addEventListener("click", (event) => {
     if (event.target !== dialog) return;
@@ -178,6 +308,7 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
   dialog?.addEventListener("close", () => {
+    updateItemUrl(null);
     if (!dialog.open && opener?.isConnected && !opener.hidden && opener.getClientRects().length) opener.focus({ preventScroll: true });
   });
   copyButton?.addEventListener("click", async () => {

@@ -5,7 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
-const mime={'.woff2':'font/woff2','.svg':'image/svg+xml','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.yml':'application/yaml; charset=utf-8','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.zip':'application/zip','.wasm':'application/wasm','.txt':'text/plain; charset=utf-8'};
+const mime={'.woff2':'font/woff2','.svg':'image/svg+xml','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.yml':'application/yaml; charset=utf-8','.xml':'application/xml; charset=utf-8','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.zip':'application/zip','.wasm':'application/wasm','.txt':'text/plain; charset=utf-8'};
 export function createPreview(root=ROOT,status=()=>({ok:true}),{download=false}={}) {
  return http.createServer((req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cache-Control','no-store');
@@ -23,7 +23,7 @@ export function createPreview(root=ROOT,status=()=>({ok:true}),{download=false}=
   if(name==='/api/shop/status'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify({available:false}));return;}
   if(name==='/__build/status'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(status()));return;}
   if(name==='/')name='/index.html';if(name==='/admin/')name='/admin/index.html';if(name==='/resume/')name='/resume/index.html';
-  if(!(/^\/(?:index\.html|(?:assets|admin|resume)\/[^\0\\]+)$/.test(name))||name.split('/').some(x=>x==='..'||x==='.')||name.split('/').some(x=>x.startsWith('.'))){res.writeHead(404);res.end();return;}
+  if(!(/^\/(?:index\.html|robots\.txt|sitemap\.xml|llms\.txt|(?:assets|admin|resume)\/[^\0\\]+)$/.test(name))||name.split('/').some(x=>x==='..'||x==='.')||name.split('/').some(x=>x.startsWith('.'))){res.writeHead(404);res.end();return;}
   const target=path.join(root,name);
   try{
    if(!fs.realpathSync(target).startsWith(fs.realpathSync(root)+path.sep)||!fs.statSync(target).isFile())throw Error('path');

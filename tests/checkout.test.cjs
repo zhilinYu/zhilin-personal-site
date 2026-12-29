@@ -15,7 +15,7 @@ function deferred() {
 function response(data, status = 200) {
   return { ok: status < 400, status, json: async () => data, blob: async () => new Blob(['test']) };
 }
-function harness({ purchases = [], fetchOrder, available = true, storageFails = false, nonSellableSkus = [], unavailableSkus = [], statusResponse } = {}) {
+function harness({ purchases = [], fetchOrder, available = true, storageFails = false, nonSellableSkus = [], unavailableSkus = [], statusResponse, includeDetail = false } = {}) {
   const elements = new Map();
   function element(id) {
     if (elements.has(id)) return elements.get(id);
@@ -40,6 +40,16 @@ function harness({ purchases = [], fetchOrder, available = true, storageFails = 
   const buyButtons = shop.filter(item => item.sellable).map(item => {
     const button = element('buy-' + item.sku); button.dataset.buySku = item.sku; return button;
   });
+  if (includeDetail) {
+    const detailButton = element('detailBuy');
+    detailButton.dataset.buySku = '';
+    detailButton.disabled = true;
+    detailButton.textContent = '购买暂未开放';
+    buyButtons.push(detailButton);
+  }
+  const statusRequest = statusResponse && typeof statusResponse.then === 'function'
+    ? statusResponse
+    : Promise.resolve(response(statusResponse ?? { available, available_skus: shop.filter(item => !unavailableSkus.includes(item.sku)).map(item => item.sku) }));
   const windowHandlers = {};
   const window = { addEventListener(type, fn) { windowHandlers[type] = fn; } };
   let saved = JSON.stringify(purchases), blobId = 0;
@@ -58,7 +68,7 @@ function harness({ purchases = [], fetchOrder, available = true, storageFails = 
     setTimeout: () => 1, clearTimeout() {},
     fetch: (url, options) => {
       requests.push({ url, options });
-      if (url === '/api/shop/status') return Promise.resolve(response(statusResponse ?? { available, available_skus: shop.filter(item => !unavailableSkus.includes(item.sku)).map(item => item.sku) }));
+      if (url === '/api/shop/status') return statusRequest;
       return fetchOrder(url, options);
     },
   });
@@ -435,4 +445,73 @@ test('workflow service clearly identifies the charge as a deposit before and aft
   assert.match(page.element('checkoutStatus').textContent, /定金已确认.*补差价/);
   assert.equal(page.element('checkoutDownload').hidden, true);
   assert.doesNotMatch(JSON.stringify(page.saved()), /13800138000/);
+});
+
+test('a detail button opened before shop status becomes purchasable once status arrives', async () => {
+  const status = deferred();
+  const page = harness({
+    includeDetail: true,
+    nonSellableSkus: ['quant-risk'],
+    statusResponse: status.promise,
+    fetchOrder(url) {
+      if (url === '/api/shop/orders') return Promise.resolve(response({id: 'detail-order', status: 'PENDING'}, 201));
+      return Promise.resolve(response({status: 'PENDING', qr_available: false}));
+    },
+  });
+  const detail = page.element('detailBuy');
+  // The detail dialog opened while /api/shop/status was still pending.
+  detail.dataset.buySku = 'trend-leader';
+  detail.disabled = true;
+  detail.textContent = '购买暂未开放';
+  await detail.click();
+  await flush();
+  assert.equal(page.requests.filter(request => request.url === '/api/shop/orders').length, 0, 'pending status never starts an order');
+
+  status.resolve(response({available: true, available_skus: [
+    'trend-leader', 'hot-money', 'countertrend', 'limit-up-pullback', 'ashare-five-strategies',
+    'investment-agent-remote', 'one-on-one', 'workflow-building', 'quant-risk', 'research-bundle',
+  ]}));
+  await flush();
+
+  assert.equal(detail.disabled, false);
+  assert.equal(detail.textContent, '微信扫码购买');
+  for (const sku of ['trend-leader', 'hot-money', 'countertrend', 'limit-up-pullback', 'ashare-five-strategies', 'investment-agent-remote', 'one-on-one', 'workflow-building']) {
+    const button = page.element('buy-' + sku);
+    assert.equal(button.disabled, false, sku);
+    assert.equal(button.textContent, '微信扫码购买', sku);
+  }
+
+  await detail.click();
+  await flush();
+  const posts = page.requests.filter(request => request.url === '/api/shop/orders');
+  assert.equal(posts.length, 1);
+  assert.deepEqual(JSON.parse(posts[0].options.body), {sku: 'trend-leader'});
+});
+
+test('failed shop status keeps all purchase buttons closed', async () => {
+  const page = harness({
+    includeDetail: true,
+    nonSellableSkus: ['quant-risk'],
+    available: false,
+    fetchOrder: () => { throw Error('must not call provider'); },
+  });
+  await flush();
+  const detail = page.element('detailBuy');
+  detail.dataset.buySku = 'trend-leader';
+  detail.disabled = true;
+  detail.textContent = '购买暂未开放';
+  page.window.ZhilinCheckout.sync();
+  assert.equal(detail.disabled, true);
+  assert.equal(detail.textContent, '购买暂未开放');
+  for (const button of page.elements.values()) {
+    if (button.dataset.buySku || button.dataset.buySku === '') {
+      if (button.dataset.buySku) {
+        assert.equal(button.disabled, true, button.dataset.buySku);
+        assert.equal(button.textContent, '购买暂未开放', button.dataset.buySku);
+      }
+    }
+  }
+  await detail.click();
+  await flush();
+  assert.equal(page.requests.filter(request => request.url === '/api/shop/orders').length, 0);
 });
